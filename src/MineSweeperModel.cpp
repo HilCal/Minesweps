@@ -6,14 +6,6 @@
 #include <random>
 
 namespace Mine {
-	
-		int boardSize{ 9 };
-
-		int TotalMines{ 10 };
-		int MinesLeft;
-		int FlagsPlaced;
-
-		
 		
 		std::vector<std::vector<Tile>>  MineModel::GenerateBoard() {
 			//TileBoard.clear();
@@ -31,30 +23,36 @@ namespace Mine {
 				TileBoard.push_back(row);
 			}
 
-			for (int i{ 0 }; i < TotalMines;i++) {
+			int MinesMade{ 0 };
+			do {
 				std::random_device rd;
 				std::mt19937 gen(rd());
 				std::uniform_int_distribution<int> distrib(0, boardSize-1);
 
 				int xPos{ distrib(gen) };
 				int yPos{ distrib(gen) };
+				if (TileBoard[xPos][yPos].GetIsMine() == false) {
+					TileBoard[xPos][yPos].SetIsMine(true);
 
-				TileBoard[xPos][yPos].SetIsMine(true);
+					//Increments the Mine Counts for the Adjacent cells
+					for (int x{ -1 }; x <= 1;x++) {
+						for (int y{ -1 }; y <= 1;y++) {
+							if ((xPos + x < boardSize && xPos + x >= 0) &&
+								(yPos + y < boardSize && yPos + y >= 0) &&
+								(TileBoard[xPos + x][yPos + y].GetIsMine() == false))
+							{
+								TileBoard[xPos + x][yPos + y].IncrementAdjacentMines();
+							}
 
-				//Increments the Mine Counts for the Adjacent cells
-				for (int x{ -1 }; x <= 1;x++) {
-					for (int y{ -1 }; y <= 1;y++) {
-						if ((xPos + x < boardSize && xPos + x >= 0) &&
-							(yPos + y < boardSize && yPos + y >= 0) &&
-							(TileBoard[xPos + x][yPos + y].GetIsMine() == false))
-						{
-							TileBoard[xPos + x][yPos + y].IncrementAdjacentMines();
 						}
-
 					}
+
+					MinesMade++;
 				}
 
-			}
+			} while (MinesMade < TotalMines);
+
+			system("cls");
 
 			for (int i{0}; i < boardSize;i++) {
 

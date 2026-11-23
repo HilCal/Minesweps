@@ -5,12 +5,26 @@
 #include <raylib.h>
 #include "MineSweeperModel.hpp"
 #include "TileClass.hpp"
-
+#include <conio.h>
 
     int main()
     {
         Mine::MineModel model;
         model.GenerateBoard();
+
+        do{
+
+                const int key{ _getch() };
+
+                // Arrow and function keys produce a 0 or 0xE0 prefix, then a scan code.
+                // Discard the scan code so it cannot become the next command.
+                if (key == 'r' || key == 'R') {
+                    model.GenerateBoard();
+                }
+               
+           
+        } while (true);
+       
 
             //const int SCREEN_WIDTH{ 1280 };
             //const int SCREEN_HEIGHT{ 720 };
