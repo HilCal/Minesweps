@@ -48,9 +48,24 @@ namespace Mine {
 			}
 		}
 
+		void MineModel::ClearsAdjacents(int xIndex, int yIndex) {
+			for (int x{ -1 }; x <= 1;x++) {
+				for (int y{ -1 }; y <= 1;y++) {
+					if ((xIndex + x < boardWidth && xIndex + x >= 0) &&
+						(yIndex + y < boardHeight && yIndex + y >= 0) ){
+						OpenTile(xIndex + x, yIndex + y);
+					}
+					
+				}
+			}
+		}
+
 		void MineModel::OpenTile(int xIndex, int yIndex) {
 			if (TileBoard[xIndex][yIndex].GetState() == Tile::Hidden) {
 				TileBoard[xIndex][yIndex].SetState(Tile::Open);
+				if (TileBoard[xIndex][yIndex].GetAdjacentMines() == 0) {
+					ClearsAdjacents(xIndex, yIndex);
+				}
 			}
 		}
 
