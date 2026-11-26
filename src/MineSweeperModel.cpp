@@ -7,16 +7,41 @@
 
 namespace Mine {
 		
+		void MineModel::SelectDifficulty(difficulty chosenDifficulty) {
+			selectedDifficulty = chosenDifficulty;
+
+			boardWidth = Difficulties.at(selectedDifficulty).width;
+			boardHeight = Difficulties.at(selectedDifficulty).height;
+			TotalMines = Difficulties.at(selectedDifficulty).numOfMines;
+		}
+
+		int MineModel::GetTotalMines() {
+			return Difficulties.at(selectedDifficulty).numOfMines;
+		}
+	
+		int MineModel::GetBoardWidth() {
+			return boardWidth;
+		}
+
+		int MineModel::GetBoardHeight() {
+			return boardHeight;
+		}
+
+		Tile MineModel::GetTile(int x,int y) {
+			return TileBoard[x][y];
+		}
+
+
 		std::vector<std::vector<Tile>>  MineModel::GenerateBoard() {
 			//TileBoard.clear();
-			std::vector<std::vector<Tile>> TileBoard;
-			
+			std::vector<std::vector<Tile>> Tiles;
+			TileBoard = Tiles;
 
-			for (int i{ 0 }; i < boardSize;i++) {
+			for (int i{ 0 }; i < boardWidth;i++) {
 
 				std::vector<Tile> row;
 
-				for (int j{ 0 }; j < boardSize;j++) {
+				for (int j{ 0 }; j < boardHeight;j++) {
 					row.push_back(Tile());
 				}
 
@@ -27,18 +52,20 @@ namespace Mine {
 			do {
 				std::random_device rd;
 				std::mt19937 gen(rd());
-				std::uniform_int_distribution<int> distrib(0, boardSize-1);
+				std::uniform_int_distribution<int> distribX(0, boardWidth - 1);
+				std::uniform_int_distribution<int> distribY(0, boardHeight- 1);
 
-				int xPos{ distrib(gen) };
-				int yPos{ distrib(gen) };
+				int xPos{ distribX(gen) };
+				int yPos{ distribY(gen) };
+
 				if (TileBoard[xPos][yPos].GetIsMine() == false) {
 					TileBoard[xPos][yPos].SetIsMine(true);
 
 					//Increments the Mine Counts for the Adjacent cells
 					for (int x{ -1 }; x <= 1;x++) {
 						for (int y{ -1 }; y <= 1;y++) {
-							if ((xPos + x < boardSize && xPos + x >= 0) &&
-								(yPos + y < boardSize && yPos + y >= 0) &&
+							if ((xPos + x < boardWidth && xPos + x >= 0) &&
+								(yPos + y < boardHeight && yPos + y >= 0) &&
 								(TileBoard[xPos + x][yPos + y].GetIsMine() == false))
 							{
 								TileBoard[xPos + x][yPos + y].IncrementAdjacentMines();
@@ -52,21 +79,7 @@ namespace Mine {
 
 			} while (MinesMade < TotalMines);
 
-			system("cls");
-
-			for (int i{0}; i < boardSize;i++) {
-
-				for (int j{ 0 }; j < boardSize;j++) {
-					if (!TileBoard[i][j].GetIsMine()) {
-						std::cout << "[" << TileBoard[i][j].GetAdjacentMines() <<"]";
-					}
-					else {
-						std::cout << "[" << "\033[31mM\033[0m" << "]";
-					}
-				}
-				std::cout << "\n";
-			}
-
+			
 			return TileBoard;
 		}
 	

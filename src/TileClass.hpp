@@ -5,17 +5,18 @@ namespace Mine {
 		enum TileState
 		{
 			Hidden,
+			Question,
+			Flagged,
 			Open,
-			Flagged
+			
 		};
-
 		TileState State;
 		bool isMine;
 		int adjacentMines;
 
 	public:
 		Tile() {
-			State = Hidden;
+			State = Open;
 			isMine = false;
 			adjacentMines = 0;
 		}

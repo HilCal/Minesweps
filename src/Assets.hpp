@@ -33,6 +33,7 @@ struct Assets {
         TextureAsset{ "zombie_3.png" },
     };
 
+
     // Sounds work like this too. For example, if there were a score.wav in
     // resources/, you could uncomment this line:
     // SoundAsset scoreSound{ "score.wav" };

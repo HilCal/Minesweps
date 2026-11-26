@@ -1,16 +1,16 @@
 #include "ScreenManager.hpp"
+namespace Mine {
+    void ScreenManager::Update() {
+        if (screenStack.empty()) return;
 
-void ScreenManager::Update() {
-    if (screenStack.empty()) return;
+        // screenStack.back() is the top screen
+        screenStack.back()->Update();
 
-    // screenStack.back() is the top screen
-    screenStack.back()->Update();
+        // The top screen's Update() has returned, so it's now safe to act on its
+        // request, even if that means destroying the screen.
+        Screen::Request request{ screenStack.back()->TakeRequest() };
 
-    // The top screen's Update() has returned, so it's now safe to act on its
-    // request, even if that means destroying the screen.
-    Screen::Request request{ screenStack.back()->TakeRequest() };
-
-    switch (request.type) {
+        switch (request.type) {
         case Screen::RequestType::None:
             break;
 
@@ -30,12 +30,14 @@ void ScreenManager::Update() {
             }
             screenStack.push_back(std::move(request.nextScreen));
             break;
+        }
     }
-}
 
-void ScreenManager::Draw() const {
-    // Draw all screens bottom-to-top
-    for (const auto& screen : screenStack) {
-        screen->Draw();
+    void ScreenManager::Draw() const {
+        // Draw all screens bottom-to-top
+        for (const auto& screen : screenStack) {
+            screen->Draw();
+        }
     }
+
 }

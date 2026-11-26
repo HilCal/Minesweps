@@ -1,5 +1,4 @@
 #pragma once
-
 // Game state manager and model for the gameplay mechanics.
 //
 // This GameManager class is the "Model" in an MVC pattern.
@@ -15,27 +14,24 @@
 //
 // A screen can fetch a reference to the game manager like this:
 //   auto& game = GetContext().game;
-class GameManager {
-private:
-    static constexpr float GAME_DURATION{ 10.0f };
-    static constexpr float IDLE_TIMEOUT{ 0.4f };
 
-    int score{ 0 };
-    float timeRemaining{ GAME_DURATION };
-    bool gameStarted{ false };
-    float timeSinceLastAction{ 0.0f };
+#include "BoardView.hpp"
+namespace Mine {
+    class GameManager {
+    private:
+        bool gameStarted{ false };
+        
 
-public:
-    // Game logic methods
-    void StartGame();
-    void AddScore(int points);
-    void UpdateTimer(float deltaTime);
-    bool IsTimeUp() const;
-    bool IsRunning() const;  // Check if zombie should be running
-    void Reset();
+    public:
+        BoardView& board;
+        GameManager(BoardView&);
+        // Game logic methods
+        void StartGame();
 
-    // Getters for UI/rendering
-    int GetScore() const { return score; }
-    float GetTimeRemaining() const { return timeRemaining; }
-    bool HasStarted() const { return gameStarted; }
-};
+        BoardView& GetBoard();
+
+        // Getters for UI/rendering
+        bool HasStarted() const { return gameStarted; }
+    };
+
+}

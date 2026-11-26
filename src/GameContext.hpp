@@ -2,7 +2,7 @@
 
 #include "GameManager.hpp"
 #include "Assets.hpp"
-
+#include "BoardView.hpp"
 // GameContext holds the game-wide systems that screens share.
 //
 // This context is for things that outlive a single screen or are shared
@@ -10,11 +10,15 @@
 // reads its final score after GameplayScreen has been destroyed. Assets
 // belongs here because the zombie textures are drawn by more than one screen.
 // Anything that only one screen uses should be a member of that screen instead.
+namespace Mine {
+    struct GameContext {
+        GameManager game;
+        Assets assets;
 
-struct GameContext {
-    GameManager game;
-    Assets assets;
-};
+        GameContext(GameManager&);
+    };
+
+}
 
 // Every screen can reach the GameContext with with GetContext():
 //   auto& context = GetContext(); // Returns a reference

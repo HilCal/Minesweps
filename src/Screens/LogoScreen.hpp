@@ -2,16 +2,18 @@
 
 #include "../Screen.hpp"
 #include <string>
+namespace Mine {
+    class LogoScreen : public FullScreen {
+    private:
+        std::string displayMsg;
+        float displayTime;
+        float elapsedTime;
 
-class LogoScreen : public FullScreen {
-private:
-    std::string displayMsg;
-    float displayTime;
-    float elapsedTime;
+    public:
+        LogoScreen(GameContext& context, const std::string& displayMsg, float duration = 2.0f);
 
-public:
-    LogoScreen(GameContext& context, const std::string& displayMsg, float duration = 2.0f);
+        void Update() override;
+        void Draw() const override;
+    };
 
-    void Update() override;
-    void Draw() const override;
-};
+}
