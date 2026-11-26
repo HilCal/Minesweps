@@ -22,21 +22,27 @@ namespace Mine {
 				float xPos{ sideMargin + tileSize * i + offset };
 				float yPos{ Window::TopMargin + tileSize * j + offset };
 
+				Color tileColour{ WHITE };
+				if ((int)model.GetHovered().x == i && (int)model.GetHovered().y == j) {
+					tileColour = YELLOW ;
+				}
+				
 				int imageIndex{0};
 
 				Tile tile = model.GetTile(i, j);
 
 				switch (tile.GetState()) {
-					case 0:
+					case Tile::Hidden:
 						imageIndex = 10;
 						break;
-					case 1:
+					case Tile::Question:
 						imageIndex = 11;
 						break;
-					case 2:
+					case Tile::Flagged:
 						imageIndex = 12;
 						break;
-					case 3:
+					case Tile::Open:
+						tileColour = WHITE;
 						if (tile.GetIsMine()) {
 							imageIndex = 9;
 						}
@@ -45,7 +51,6 @@ namespace Mine {
 						}
 						break;
 				}
-				
 				
 				const auto& TileImage = BoardView::TileImages[imageIndex];
 
@@ -58,7 +63,7 @@ namespace Mine {
 				// Destination rectangle: screen-coordinates rectangle to draw the source part of texture
 				// NOTE: Defines position on screen and scaling, set to center of screen with a scale x2
 				Rectangle destRec = { xPos,yPos , tileSize, tileSize }	;
-				DrawTexturePro(TileImage, sourceRec, destRec, { (float)destRec.width / 2, (float)destRec.height / 2 }, 0, WHITE);
+				DrawTexturePro(TileImage, sourceRec, destRec, { (float)destRec.width / 2, (float)destRec.height / 2 }, 0, tileColour);
 		
 			}
 		}

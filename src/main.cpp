@@ -8,6 +8,7 @@
 #include "ScreenManager.hpp"
 #include "GameContext.hpp"
 #include "BoardView.hpp"    
+#include "Input.hpp"
 
     int main()
     {
@@ -23,9 +24,10 @@
 
         SearchAndSetResourceDir("resources");
         Mine::MineModel model;
+        Mine::Input GameInput(model);
         Mine::BoardView view(model);
         Mine::GameManager newGame(view);
-        model.SelectDifficulty(model.Extreme);
+        model.SelectDifficulty(model.Medium);
         model.GenerateBoard();
         // Extra scope so that the context is destroyed before CloseAudioDevice()
         // and CloseWindow().
@@ -42,6 +44,7 @@
                 screenManager.Update();
 
                 BeginDrawing();
+                GameInput.HandleInput();
                 ClearBackground(BLACK);
                 screenManager.Draw();
                 EndDrawing();

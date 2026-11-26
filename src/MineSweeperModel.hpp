@@ -39,7 +39,15 @@ namespace Mine {
 
 		};
 
-	std::vector<std::vector<Tile>> TileBoard;
+		Vector2 HoveredIndex{ 0,0 };
+
+		std::vector<std::vector<Tile>> TileBoard;
+
+		//A function that clears everthing around a certaic coordinate, Can call itself recurively on a "0" to allow for the zero cascade
+		// Used for chording and zero cascades.
+		void ClearsAdjacents(int,int);
+	
+		void BommOpened();
 
 	public:
 		void SelectDifficulty(difficulty);
@@ -48,14 +56,13 @@ namespace Mine {
 		int GetBoardWidth();
 		int GetBoardHeight();
 
-		void FlagTile(Vector2 Index);
-		void OpenTIle(Vector2 Index);
+		void SetTileFlag(int,int,bool);
+		void OpenTile(int,int);
 
 		Tile GetTile(int,int);
 
-		//A function that clears everthing around a certaic coordinate, Can call itself recurively on a "0" to allow for the zero cascade
-		// Used for chording and zero cascades.
-		void ClearsAdjacents();
+		void SetHovered(int, int);
+		Vector2 GetHovered();
 
 		std::vector<std::vector<Tile>> GenerateBoard();
 	};

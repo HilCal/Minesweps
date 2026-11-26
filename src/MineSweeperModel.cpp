@@ -31,6 +31,28 @@ namespace Mine {
 			return TileBoard[x][y];
 		}
 
+		void MineModel::SetHovered(int xIndex, int yIndex) {
+			HoveredIndex = Vector2{ (float)xIndex,(float)yIndex };
+		}
+
+		Vector2 MineModel::GetHovered() {
+			return HoveredIndex;
+		}
+
+		void MineModel::SetTileFlag(int xIndex, int yIndex,bool isFlagged) {
+			if (isFlagged) {
+				TileBoard[xIndex][yIndex].SetState(Tile::Flagged);
+			}
+			else {
+				TileBoard[xIndex][yIndex].SetState(Tile::Hidden);
+			}
+		}
+
+		void MineModel::OpenTile(int xIndex, int yIndex) {
+			if (TileBoard[xIndex][yIndex].GetState() == Tile::Hidden) {
+				TileBoard[xIndex][yIndex].SetState(Tile::Open);
+			}
+		}
 
 		std::vector<std::vector<Tile>>  MineModel::GenerateBoard() {
 			//TileBoard.clear();

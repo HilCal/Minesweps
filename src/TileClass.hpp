@@ -2,6 +2,7 @@
 
 namespace Mine {
 	class Tile {
+	public:
 		enum TileState
 		{
 			Hidden,
@@ -10,13 +11,14 @@ namespace Mine {
 			Open,
 			
 		};
+	private:
 		TileState State;
 		bool isMine;
 		int adjacentMines;
 
 	public:
 		Tile() {
-			State = Open;
+			State = Hidden;
 			isMine = false;
 			adjacentMines = 0;
 		}
@@ -32,6 +34,7 @@ namespace Mine {
 		void SetAdjacentMines(int numOfAdjacent) {
 			adjacentMines = numOfAdjacent;
 		}
+
 
 		void IncrementAdjacentMines() {
 			adjacentMines++;

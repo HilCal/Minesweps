@@ -1,0 +1,49 @@
+#include "MineSweeperModel.hpp"
+#include "Input.hpp"
+#include <raylib.h>
+#include "Window.hpp"
+#include <iostream>
+namespace Mine {
+
+	Input::Input(MineModel& model) : model{model} {
+
+	}
+
+	void Input::HandleInput() {
+		int mouseX{ GetMouseX() };
+		int mouseY{ GetMouseY() };
+
+		float sideMargin = Window::GetSideMargin(model.GetBoardHeight(), model.GetBoardWidth());
+		float tileSize = Window::GetCellSize(model.GetBoardHeight());
+
+		int mouseTileX{ (int)((mouseX - sideMargin) / tileSize) };
+		int mouseTileY{ (int)((mouseY - Window::TopMargin) / tileSize) };
+
+
+		model.SetHovered(mouseTileX,mouseTileY);
+
+
+
+		if ((mouseX > sideMargin) &&
+			(mouseY > Window::TopMargin) &&
+			(mouseX < Window::Width - sideMargin) &&
+			(mouseY < Window::Height))
+		{
+			if (IsMouseButtonPressed(0)) {
+				model.OpenTile(mouseTileX, mouseTileY);
+			}
+			if (IsMouseButtonPressed(1)) {
+				if (model.GetTile(mouseTileX, mouseTileY).GetState() == Tile::Flagged) {
+					model.SetTileFlag(mouseTileX, mouseTileY,false);
+				}
+				else {
+					model.SetTileFlag(mouseTileX, mouseTileY,true);
+				}
+			}
+
+			
+
+		}
+		
+	}
+}
