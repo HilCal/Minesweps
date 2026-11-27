@@ -76,7 +76,24 @@ namespace Mine {
 			}
 		}
 
+		void MineModel::SetDisallowedTiles(int xIndex, int yIndex) {
+			for (int x{ -1 }; x <= 1;x++) {
+				for (int y{ -1 }; y <= 1;y++) {
+					if ((xIndex + x < boardWidth && yIndex + x >= 0) &&
+						(xIndex + y < boardHeight && yIndex + y >= 0)) {
+						TileBoard[xIndex + x][yIndex + y].SetDisallowed();
+					}
+				}
+			}
+		}
+
 		void MineModel::OpenTile(int xIndex, int yIndex) {
+			if (bombsGenerated == false) {
+				SetDisallowedTiles(xIndex,yIndex);
+				PlaceBombs();
+				bombsGenerated = true;
+			}
+
 			if (TileBoard[xIndex][yIndex].GetState() == Tile::Hidden) {
 				TileBoard[xIndex][yIndex].SetState(Tile::Open);
 				if (TileBoard[xIndex][yIndex].GetAdjacentMines() == 0 && TileBoard[xIndex][yIndex].GetIsMine() == false) {
@@ -106,18 +123,23 @@ namespace Mine {
 
 				TileBoard.push_back(row);
 			}
+			return TileBoard;
+		}
 
+
+
+		void MineModel::PlaceBombs() {
 			int MinesMade{ 0 };
 			do {
 				std::random_device rd;
 				std::mt19937 gen(rd());
 				std::uniform_int_distribution<int> distribX(0, boardWidth - 1);
-				std::uniform_int_distribution<int> distribY(0, boardHeight- 1);
+				std::uniform_int_distribution<int> distribY(0, boardHeight - 1);
 
 				int xPos{ distribX(gen) };
 				int yPos{ distribY(gen) };
 
-				if (TileBoard[xPos][yPos].GetIsMine() == false) {
+				if (TileBoard[xPos][yPos].GetIsMine() == false && TileBoard[xPos][yPos].GetIsDisallowed() == false) {
 					TileBoard[xPos][yPos].SetIsMine(true);
 
 					//Increments the Mine Counts for the Adjacent cells
@@ -126,7 +148,7 @@ namespace Mine {
 							if ((xPos + x < boardWidth && xPos + x >= 0) &&
 								(yPos + y < boardHeight && yPos + y >= 0) &&
 								(TileBoard[xPos + x][yPos + y].GetIsMine() == false))
-							{
+							{  
 								TileBoard[xPos + x][yPos + y].IncrementAdjacentMines();
 							}
 
@@ -137,9 +159,6 @@ namespace Mine {
 				}
 
 			} while (MinesMade < TotalMines);
-
-			
-			return TileBoard;
 		}
 	
 

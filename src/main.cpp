@@ -44,7 +44,11 @@
                 screenManager.Update();
 
                 BeginDrawing();
-                GameInput.HandleInput();
+
+                if (context.game.HasStarted() == true) {
+                    GameInput.HandleInput();
+                }
+
                 ClearBackground(BLACK);
                 screenManager.Draw();
                 EndDrawing();

@@ -18,6 +18,7 @@ namespace Mine {
     // Update is acting as the Controller and the GameManager is the Model.
     void GameplayScreen::Update() {
         auto& game = GetContext().game;
+        game.StartGame();
     }
 
 

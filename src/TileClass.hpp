@@ -15,13 +15,15 @@ namespace Mine {
 		TileState State;
 		bool isMine;
 		int adjacentMines;
-		bool Highlighted;
+		bool highlighted;
+		bool disallowed;
 	public:
 		Tile() {
 			State = Hidden;
 			isMine = false;
 			adjacentMines = 0;
-			Highlighted = false;
+			highlighted = false;
+			disallowed = false;
 		}
 
 		void SetIsMine(bool mine) {
@@ -38,11 +40,19 @@ namespace Mine {
 		
 
 		void SetHightlighted() {
-			Highlighted = true;
+			highlighted = true;
+		}
+
+		void SetDisallowed() {
+			disallowed = true;
+		}
+
+		bool GetIsDisallowed() {
+			return disallowed;
 		}
 
 		bool GetHighlighted() {
-			return Highlighted;
+			return highlighted;
 		}
 
 

@@ -24,6 +24,8 @@ namespace Mine {
 		int MinesLeft{0};
 		int FlagsPlaced{0};
 
+		bool bombsGenerated{ false };
+
 		difficulty selectedDifficulty{Easy};
 
 		struct difficultyValues {
@@ -31,7 +33,6 @@ namespace Mine {
 			int height;
 			int numOfMines;
 		};
-
 
 		const std::map<difficulty, difficultyValues> Difficulties = {
 			{ Easy,{9,9,10} },
@@ -49,7 +50,13 @@ namespace Mine {
 		// Used for chording and zero cascades.
 		void ClearsAdjacents(int,int);
 	
+		void SetDisallowedTiles(int,int);
+
 		void BombOpened();
+
+		void PlaceBombs();
+
+		void CheckWin();
 
 	public:
 		void SelectDifficulty(difficulty);
@@ -67,6 +74,7 @@ namespace Mine {
 		Vector2 GetHovered();
 
 		std::vector<std::vector<Tile>> GenerateBoard();
+		
 	};
 	
 }
