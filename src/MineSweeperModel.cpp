@@ -137,6 +137,14 @@ namespace Mine {
 		void MineModel::CheckWin() {
 			tilesRevealed++;
 			if (tilesRevealed >= (boardWidth * boardHeight) - TotalMines) {
+				for (int i{ 0 }; i < boardWidth;i++) {
+					for (int j{ 0 }; j < boardHeight;j++) {
+						if (TileBoard[i][j].GetState() == Tile::Hidden) {
+							TileBoard[i][j].SetState(Tile::Flagged);
+						}
+					}
+				}
+
 				playState = Won;
 			}
 

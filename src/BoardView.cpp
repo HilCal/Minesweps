@@ -57,7 +57,7 @@ namespace Mine {
 					tileColour = RED;
 				}
 				
-				if (model.GetPlayState() == MineModel::Won) {
+				if (model.GetPlayState() == MineModel::Won && model.GetTile(i,j).GetState() != Tile::Flagged) {
 					tileColour = GREEN;
 				}
 				
