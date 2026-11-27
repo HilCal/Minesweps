@@ -39,13 +39,8 @@ namespace Mine {
 			return HoveredIndex;
 		}
 
-		void MineModel::SetTileFlag(int xIndex, int yIndex,bool isFlagged) {
-			if (isFlagged) {
-				TileBoard[xIndex][yIndex].SetState(Tile::Flagged);
-			}
-			else {
-				TileBoard[xIndex][yIndex].SetState(Tile::Hidden);
-			}
+		void MineModel::SetTileState(int xIndex, int yIndex,Tile::TileState newState) {
+			TileBoard[xIndex][yIndex].SetState(newState);
 		}
 
 		MineModel::boardState MineModel::GetPlayState() {
@@ -98,7 +93,7 @@ namespace Mine {
 				bombsGenerated = true;
 			}
 
-			if (TileBoard[xIndex][yIndex].GetState() == Tile::Hidden) {
+			if (TileBoard[xIndex][yIndex].GetState() == Tile::Hidden || TileBoard[xIndex][yIndex].GetState() == Tile::Question) {
 				TileBoard[xIndex][yIndex].SetState(Tile::Open);
 				if (TileBoard[xIndex][yIndex].GetIsMine()) {
 					TileBoard[xIndex][yIndex].SetHightlighted();
@@ -129,7 +124,7 @@ namespace Mine {
 				}
 			}
 
-			if (adjacentFlags >= TileBoard[xIndex][yIndex].GetAdjacentMines()) {
+			if (adjacentFlags == TileBoard[xIndex][yIndex].GetAdjacentMines()) {
 				ClearsAdjacents(xIndex, yIndex);
 			}
 		}
@@ -139,7 +134,7 @@ namespace Mine {
 			if (tilesRevealed >= (boardWidth * boardHeight) - TotalMines) {
 				for (int i{ 0 }; i < boardWidth;i++) {
 					for (int j{ 0 }; j < boardHeight;j++) {
-						if (TileBoard[i][j].GetState() == Tile::Hidden) {
+						if (TileBoard[i][j].GetIsMine() == true) {
 							TileBoard[i][j].SetState(Tile::Flagged);
 						}
 					}

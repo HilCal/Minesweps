@@ -32,6 +32,7 @@ namespace Mine {
 
 		model.SetHovered(mouseTileX, mouseTileY);
 
+		//Only only check for the click inputs if the mouse is actually within the board
 		if ((mouseX > sideMargin) &&
 			(mouseY > Window::TopMargin) &&
 			(mouseX < Window::Width - sideMargin) &&
@@ -41,25 +42,40 @@ namespace Mine {
 	
 
 			
-
-			if (( (IsMouseButtonDown(0) && IsMouseButtonPressed(1)) || (IsMouseButtonDown(1) && IsMouseButtonPressed(0))) 
+			// Attempt to chord where the mouse is
+			// Only works if you press down both mouse buttons at the same time AND you are over an revealed tile
+			if (( (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) || (IsMouseButtonDown(MOUSE_BUTTON_RIGHT) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)))
 				&& model.GetTile(mouseTileX, mouseTileY).GetState() == Tile::Open){
 				model.TryChord(mouseTileX, mouseTileY);
 				return;
 			}
 			
-			if (IsMouseButtonReleased(0)) {
+			if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
 				model.OpenTile(mouseTileX, mouseTileY);
 			}
 
-			if (IsMouseButtonReleased(1)) {
-				if (model.GetTile(mouseTileX, mouseTileY).GetState() != Tile::Open) {
-					if (model.GetTile(mouseTileX, mouseTileY).GetState() == Tile::Flagged) {
-						model.SetTileFlag(mouseTileX, mouseTileY, false);
-					}
-					else {
-						model.SetTileFlag(mouseTileX, mouseTileY, true);
-					}
+			if (IsMouseButtonReleased(MOUSE_BUTTON_RIGHT)) {
+				switch (model.GetTile(mouseTileX, mouseTileY).GetState()) {
+				case Tile::Hidden:
+					model.SetTileState(mouseTileX, mouseTileY, Tile::Flagged);
+					break;
+				case Tile::Question:
+					model.SetTileState(mouseTileX, mouseTileY, Tile::Flagged);
+					break;
+				case Tile::Flagged:
+					model.SetTileState(mouseTileX, mouseTileY, Tile::Hidden);
+					break;
+				}
+			}
+
+			if (IsMouseButtonReleased(MOUSE_BUTTON_MIDDLE)) {
+				switch (model.GetTile(mouseTileX, mouseTileY).GetState()) {
+				case Tile::Hidden:
+					model.SetTileState(mouseTileX, mouseTileY, Tile::Question);
+					break;
+				case Tile::Question:
+					model.SetTileState(mouseTileX, mouseTileY, Tile::Hidden);
+					break;
 				}
 			}
 

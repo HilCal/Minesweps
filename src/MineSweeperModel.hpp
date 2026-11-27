@@ -77,7 +77,7 @@ namespace Mine {
 		boardState GetPlayState();
 
 
-		void SetTileFlag(int,int,bool);
+		void SetTileState(int,int,Tile::TileState);
 		void OpenTile(int,int);
 
 		Tile GetTile(int,int);
