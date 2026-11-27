@@ -10,6 +10,9 @@ namespace Mine {
 	}
 
 	void Input::HandleInput() {
+
+		
+
 		int mouseX{ GetMouseX() };
 		int mouseY{ GetMouseY() };
 
@@ -20,9 +23,13 @@ namespace Mine {
 		int mouseTileY{ (int)((mouseY - Window::TopMargin) / tileSize) };
 
 
+
+
+		if (model.hasLost) {
+			return;
+		}
+
 		model.SetHovered(mouseTileX,mouseTileY);
-
-
 
 		if ((mouseX > sideMargin) &&
 			(mouseY > Window::TopMargin) &&
@@ -33,15 +40,15 @@ namespace Mine {
 				model.OpenTile(mouseTileX, mouseTileY);
 			}
 			if (IsMouseButtonPressed(1)) {
-				if (model.GetTile(mouseTileX, mouseTileY).GetState() == Tile::Flagged) {
-					model.SetTileFlag(mouseTileX, mouseTileY,false);
-				}
-				else {
-					model.SetTileFlag(mouseTileX, mouseTileY,true);
+				if (model.GetTile(mouseTileX, mouseTileY).GetState() != Tile::Open) {
+					if (model.GetTile(mouseTileX, mouseTileY).GetState() == Tile::Flagged) {
+						model.SetTileFlag(mouseTileX, mouseTileY, false);
+					}
+					else {
+						model.SetTileFlag(mouseTileX, mouseTileY, true);
+					}
 				}
 			}
-
-			
 
 		}
 		

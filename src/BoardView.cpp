@@ -23,6 +23,7 @@ namespace Mine {
 				float yPos{ Window::TopMargin + tileSize * j + offset };
 
 				Color tileColour{ WHITE };
+
 				if ((int)model.GetHovered().x == i && (int)model.GetHovered().y == j) {
 					tileColour = YELLOW ;
 				}
@@ -50,6 +51,10 @@ namespace Mine {
 							imageIndex = tile.GetAdjacentMines();
 						}
 						break;
+				}
+
+				if (model.GetTile(i, j).GetHighlighted()) {
+					tileColour = RED;
 				}
 				
 				const auto& TileImage = BoardView::TileImages[imageIndex];

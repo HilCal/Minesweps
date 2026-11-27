@@ -60,14 +60,36 @@ namespace Mine {
 			}
 		}
 
-		void MineModel::OpenTile(int xIndex, int yIndex) {
-			if (TileBoard[xIndex][yIndex].GetState() == Tile::Hidden) {
-				TileBoard[xIndex][yIndex].SetState(Tile::Open);
-				if (TileBoard[xIndex][yIndex].GetAdjacentMines() == 0) {
-					ClearsAdjacents(xIndex, yIndex);
+		void MineModel::BombOpened(){
+			hasLost = true;
+			for (int x{ 0 }; x < boardWidth;x++) {
+				for (int y{ 0 }; y < boardHeight;y++) {
+
+					if (TileBoard[x][y].GetState() == Tile::Flagged && TileBoard[x][y].GetIsMine() == false) {
+						TileBoard[x][y].SetHightlighted();
+					}
+					else {
+						TileBoard[x][y].SetState(Tile::Open);
+					}
+
 				}
 			}
 		}
+
+		void MineModel::OpenTile(int xIndex, int yIndex) {
+			if (TileBoard[xIndex][yIndex].GetState() == Tile::Hidden) {
+				TileBoard[xIndex][yIndex].SetState(Tile::Open);
+				if (TileBoard[xIndex][yIndex].GetAdjacentMines() == 0 && TileBoard[xIndex][yIndex].GetIsMine() == false) {
+					ClearsAdjacents(xIndex, yIndex);
+				}
+				if (TileBoard[xIndex][yIndex].GetIsMine()) {
+					TileBoard[xIndex][yIndex].SetHightlighted();
+					BombOpened();
+				}
+			}
+		}
+
+		
 
 		std::vector<std::vector<Tile>>  MineModel::GenerateBoard() {
 			//TileBoard.clear();

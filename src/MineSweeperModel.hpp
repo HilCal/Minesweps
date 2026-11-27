@@ -14,6 +14,8 @@ namespace Mine {
 			Hard,
 			Extreme,
 		};
+
+		bool hasLost{false};
 	private:
 		int boardWidth{9};
 		int boardHeight{9};
@@ -47,7 +49,7 @@ namespace Mine {
 		// Used for chording and zero cascades.
 		void ClearsAdjacents(int,int);
 	
-		void BommOpened();
+		void BombOpened();
 
 	public:
 		void SelectDifficulty(difficulty);
