@@ -5,13 +5,13 @@
 #include <iostream>
 namespace Mine {
 
-	Input::Input(MineModel& model) : model{model} {
+	Input::Input(MineModel& model) : model{ model } {
 
 	}
 
 	void Input::HandleInput() {
 
-		
+
 
 		int mouseX{ GetMouseX() };
 		int mouseY{ GetMouseY() };
@@ -25,21 +25,35 @@ namespace Mine {
 
 
 
-		if (model.hasLost) {
+		if (model.GetPlayState() == MineModel::Lost) {
 			return;
 		}
 
-		model.SetHovered(mouseTileX,mouseTileY);
+
+
+		model.SetHovered(mouseTileX, mouseTileY);
 
 		if ((mouseX > sideMargin) &&
 			(mouseY > Window::TopMargin) &&
 			(mouseX < Window::Width - sideMargin) &&
 			(mouseY < Window::Height))
 		{
-			if (IsMouseButtonPressed(0)) {
+
+	
+
+			
+
+			if (( (IsMouseButtonDown(0) && IsMouseButtonPressed(1)) || (IsMouseButtonDown(1) && IsMouseButtonPressed(0))) 
+				&& model.GetTile(mouseTileX, mouseTileY).GetState() == Tile::Open){
+				model.TryChord(mouseTileX, mouseTileY);
+				return;
+			}
+			
+			if (IsMouseButtonReleased(0)) {
 				model.OpenTile(mouseTileX, mouseTileY);
 			}
-			if (IsMouseButtonPressed(1)) {
+
+			if (IsMouseButtonReleased(1)) {
 				if (model.GetTile(mouseTileX, mouseTileY).GetState() != Tile::Open) {
 					if (model.GetTile(mouseTileX, mouseTileY).GetState() == Tile::Flagged) {
 						model.SetTileFlag(mouseTileX, mouseTileY, false);
@@ -49,6 +63,8 @@ namespace Mine {
 					}
 				}
 			}
+
+			
 
 		}
 		

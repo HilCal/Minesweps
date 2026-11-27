@@ -15,7 +15,11 @@ namespace Mine {
 			Extreme,
 		};
 
-		bool hasLost{false};
+		enum boardState {
+			Playing,
+			Lost,
+			Won,
+		};
 	private:
 		int boardWidth{9};
 		int boardHeight{9};
@@ -23,8 +27,11 @@ namespace Mine {
 		int TotalMines{10};
 		int MinesLeft{0};
 		int FlagsPlaced{0};
+		int tilesRevealed{0};
 
 		bool bombsGenerated{ false };
+
+		boardState playState{Playing};
 
 		difficulty selectedDifficulty{Easy};
 
@@ -46,24 +53,29 @@ namespace Mine {
 
 		std::vector<std::vector<Tile>> TileBoard;
 
+		void SetDisallowedTiles(int,int);
+
 		//A function that clears everthing around a certaic coordinate, Can call itself recurively on a "0" to allow for the zero cascade
 		// Used for chording and zero cascades.
-		void ClearsAdjacents(int,int);
-	
-		void SetDisallowedTiles(int,int);
+		void ClearsAdjacents(int, int);
 
 		void BombOpened();
 
 		void PlaceBombs();
 
-		void CheckWin();
+		bool CheckWin();
+
 
 	public:
+		void TryChord(int, int);
+		
 		void SelectDifficulty(difficulty);
 
 		int GetTotalMines();
 		int GetBoardWidth();
 		int GetBoardHeight();
+		bool GetPlayState();
+
 
 		void SetTileFlag(int,int,bool);
 		void OpenTile(int,int);

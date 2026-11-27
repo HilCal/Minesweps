@@ -48,6 +48,10 @@ namespace Mine {
 			}
 		}
 
+		bool MineModel::GetPlayState() {
+			return playState;
+		}
+
 		void MineModel::ClearsAdjacents(int xIndex, int yIndex) {
 			for (int x{ -1 }; x <= 1;x++) {
 				for (int y{ -1 }; y <= 1;y++) {
@@ -61,7 +65,7 @@ namespace Mine {
 		}
 
 		void MineModel::BombOpened(){
-			hasLost = true;
+			playState = Lost;
 			for (int x{ 0 }; x < boardWidth;x++) {
 				for (int y{ 0 }; y < boardHeight;y++) {
 
@@ -79,8 +83,8 @@ namespace Mine {
 		void MineModel::SetDisallowedTiles(int xIndex, int yIndex) {
 			for (int x{ -1 }; x <= 1;x++) {
 				for (int y{ -1 }; y <= 1;y++) {
-					if ((xIndex + x < boardWidth && yIndex + x >= 0) &&
-						(xIndex + y < boardHeight && yIndex + y >= 0)) {
+					if ((xIndex + x < boardWidth && xIndex + x >= 0) &&
+						(yIndex + y < boardHeight && yIndex + y >= 0)) {
 						TileBoard[xIndex + x][yIndex + y].SetDisallowed();
 					}
 				}
@@ -104,6 +108,37 @@ namespace Mine {
 					BombOpened();
 				}
 			}
+		}
+
+		void MineModel::TryChord(int xIndex,int yIndex) {
+			if (TileBoard[xIndex][yIndex].GetState() != Tile::Open) {
+				return;
+			}
+
+			int adjacentFlags{0};
+			for (int x{ -1 }; x <= 1;x++) {
+				for (int y{ -1 }; y <= 1;y++) {
+					if ((xIndex + x < boardWidth && xIndex + x >= 0) &&
+						(yIndex + y < boardHeight && yIndex + y >= 0)) {
+						if (TileBoard[xIndex + x][yIndex + y].GetState() == Tile::Flagged) {
+							adjacentFlags++;
+						}
+					}
+				}
+			}
+
+			if (adjacentFlags >= TileBoard[xIndex][yIndex].GetAdjacentMines()) {
+				ClearsAdjacents(xIndex, yIndex);
+			}
+		}
+
+		bool MineModel::CheckWin() {
+			tilesRevealed++;
+			if (tilesRevealed >= (boardWidth * boardHeight) - TotalMines) {
+				return true;
+			}
+
+			return false;
 		}
 
 		
@@ -136,20 +171,20 @@ namespace Mine {
 				std::uniform_int_distribution<int> distribX(0, boardWidth - 1);
 				std::uniform_int_distribution<int> distribY(0, boardHeight - 1);
 
-				int xPos{ distribX(gen) };
-				int yPos{ distribY(gen) };
+				int xIndex{ distribX(gen) };
+				int yIndex{ distribY(gen) };
 
-				if (TileBoard[xPos][yPos].GetIsMine() == false && TileBoard[xPos][yPos].GetIsDisallowed() == false) {
-					TileBoard[xPos][yPos].SetIsMine(true);
+				if (TileBoard[xIndex][yIndex].GetIsMine() == false && TileBoard[xIndex][yIndex].GetIsDisallowed() == false) {
+					TileBoard[xIndex][yIndex].SetIsMine(true);
 
 					//Increments the Mine Counts for the Adjacent cells
 					for (int x{ -1 }; x <= 1;x++) {
 						for (int y{ -1 }; y <= 1;y++) {
-							if ((xPos + x < boardWidth && xPos + x >= 0) &&
-								(yPos + y < boardHeight && yPos + y >= 0) &&
-								(TileBoard[xPos + x][yPos + y].GetIsMine() == false))
+							if ((xIndex + x < boardWidth && xIndex + x >= 0) &&
+								(yIndex + y < boardHeight && yIndex + y >= 0) &&
+								(TileBoard[xIndex + x][yIndex + y].GetIsMine() == false))
 							{  
-								TileBoard[xPos + x][yPos + y].IncrementAdjacentMines();
+								TileBoard[xIndex + x][yIndex + y].IncrementAdjacentMines();
 							}
 
 						}
