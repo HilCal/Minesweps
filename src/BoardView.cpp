@@ -57,6 +57,10 @@ namespace Mine {
 					tileColour = RED;
 				}
 				
+				if (model.GetPlayState() == MineModel::Won) {
+					tileColour = GREEN;
+				}
+				
 				const auto& TileImage = BoardView::TileImages[imageIndex];
 
 				int frameWidth = 300;

@@ -48,7 +48,7 @@ namespace Mine {
 			}
 		}
 
-		bool MineModel::GetPlayState() {
+		MineModel::boardState MineModel::GetPlayState() {
 			return playState;
 		}
 
@@ -100,13 +100,15 @@ namespace Mine {
 
 			if (TileBoard[xIndex][yIndex].GetState() == Tile::Hidden) {
 				TileBoard[xIndex][yIndex].SetState(Tile::Open);
-				if (TileBoard[xIndex][yIndex].GetAdjacentMines() == 0 && TileBoard[xIndex][yIndex].GetIsMine() == false) {
-					ClearsAdjacents(xIndex, yIndex);
-				}
 				if (TileBoard[xIndex][yIndex].GetIsMine()) {
 					TileBoard[xIndex][yIndex].SetHightlighted();
 					BombOpened();
+					return;
 				}
+				if (TileBoard[xIndex][yIndex].GetAdjacentMines() == 0 && TileBoard[xIndex][yIndex].GetIsMine() == false) {
+					ClearsAdjacents(xIndex, yIndex);
+				}
+				CheckWin();
 			}
 		}
 
@@ -132,13 +134,12 @@ namespace Mine {
 			}
 		}
 
-		bool MineModel::CheckWin() {
+		void MineModel::CheckWin() {
 			tilesRevealed++;
 			if (tilesRevealed >= (boardWidth * boardHeight) - TotalMines) {
-				return true;
+				playState = Won;
 			}
 
-			return false;
 		}
 
 		

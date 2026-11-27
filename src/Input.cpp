@@ -24,8 +24,7 @@ namespace Mine {
 
 
 
-
-		if (model.GetPlayState() == MineModel::Lost) {
+		if (model.GetPlayState() != MineModel::Playing) {
 			return;
 		}
 

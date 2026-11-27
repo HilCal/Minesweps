@@ -27,7 +27,7 @@
         Mine::Input GameInput(model);
         Mine::BoardView view(model);
         Mine::GameManager newGame(view);
-        model.SelectDifficulty(model.Medium);
+        model.SelectDifficulty(model.Easy);
         model.GenerateBoard();
         // Extra scope so that the context is destroyed before CloseAudioDevice()
         // and CloseWindow().

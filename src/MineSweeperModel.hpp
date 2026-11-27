@@ -63,7 +63,7 @@ namespace Mine {
 
 		void PlaceBombs();
 
-		bool CheckWin();
+		void CheckWin();
 
 
 	public:
@@ -74,7 +74,7 @@ namespace Mine {
 		int GetTotalMines();
 		int GetBoardWidth();
 		int GetBoardHeight();
-		bool GetPlayState();
+		boardState GetPlayState();
 
 
 		void SetTileFlag(int,int,bool);
