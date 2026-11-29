@@ -23,19 +23,15 @@
         // so assets can be loaded with bare file names like "zombie_0.png".
 
         SearchAndSetResourceDir("resources");
-        Mine::MineModel model;
-        Mine::Input GameInput(model);
-        Mine::BoardView view(model);
-        Mine::GameManager newGame(view);
-        model.SelectDifficulty(model.Easy);
-        model.GenerateBoard();
+
+
         // Extra scope so that the context is destroyed before CloseAudioDevice()
         // and CloseWindow().
         {
             // The context owns the game-wide systems and assets. It must be
             // created after InitWindow() and InitAudioDevice() so that textures
             // and sounds can be loaded.
-            Mine::GameContext context(newGame);
+            Mine::GameContext context(Mine::MineModel::Medium);
 
             Mine::ScreenManager screenManager{ context };
             screenManager.SetInitialScreen<Mine::LogoScreen>("Gluttonous Key Smasher", 3.0f);
@@ -46,7 +42,7 @@
                 BeginDrawing();
 
                 if (context.game.HasStarted() == true) {
-                    GameInput.HandleInput();
+                    context.game.inputReference.HandleInput();
                 }
 
                 ClearBackground(BLACK);

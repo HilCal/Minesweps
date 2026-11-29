@@ -7,6 +7,11 @@
 
 namespace Mine {
 		
+		MineModel::MineModel(difficulty chosenDifficulty) {
+			SelectDifficulty(chosenDifficulty);
+			GenerateBoard();
+		}
+		
 		void MineModel::SelectDifficulty(difficulty chosenDifficulty) {
 			selectedDifficulty = chosenDifficulty;
 

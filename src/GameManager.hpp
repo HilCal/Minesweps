@@ -16,19 +16,25 @@
 //   auto& game = GetContext().game;
 
 #include "BoardView.hpp"
+#include "Input.hpp"
+#include "MineSweeperModel.hpp"
+
 namespace Mine {
     class GameManager {
     private:
         bool gameStarted{ false };
+        MineModel model;
+        Input gameInput;
+        BoardView view;
         
-
     public:
-        BoardView& board;
-        GameManager(BoardView&);
+        GameManager(MineModel::difficulty);
         // Game logic methods
         void StartGame();
 
-        BoardView& GetBoard();
+        BoardView& viewReference;
+        Input& inputReference;
+        MineModel& modelReference;
 
         // Getters for UI/rendering
         bool HasStarted() const { return gameStarted; }

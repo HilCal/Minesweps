@@ -28,7 +28,7 @@ namespace Mine {
         DrawRectangle(0, 0, Window::Width, Window::Height, BLUE);
         DrawRectangle(0, 0, Window::Width, Window::TopMargin, DARKGRAY);
 
-        game.board.DrawBoard();
+        game.viewReference.DrawBoard();
     }
 
 }

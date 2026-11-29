@@ -1,17 +1,16 @@
 #include "GameManager.hpp"
 #include "BoardView.hpp"
+#include "MineSweeperModel.hpp"
 
 namespace Mine {
-    GameManager::GameManager(BoardView& boardView) : board{ boardView } {
+    GameManager::GameManager(MineModel::difficulty newDifficulty) : model(newDifficulty), gameInput(model), view(model), viewReference{view}, inputReference{ gameInput }, modelReference{ model } {
 
     }
+
 
     void GameManager::StartGame() {
         gameStarted = true;
     }
 
-    BoardView& GameManager::GetBoard() {
-        return board;
-    }
 
 }

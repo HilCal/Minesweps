@@ -15,7 +15,7 @@ namespace Mine {
         GameManager game;
         Assets assets;
 
-        GameContext(GameManager&);
+        GameContext(MineModel::difficulty);
     };
 
 }

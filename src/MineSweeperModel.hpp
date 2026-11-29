@@ -21,10 +21,10 @@ namespace Mine {
 			Won,
 		};
 	private:
-		int boardWidth{9};
-		int boardHeight{9};
+		int boardWidth{0};
+		int boardHeight{0};
 
-		int TotalMines{10};
+		int TotalMines{0};
 		int MinesLeft{0};
 		int FlagsPlaced{0};
 		int tilesRevealed{0};
@@ -65,27 +65,33 @@ namespace Mine {
 
 		void CheckWin();
 
+		void ResetModel();
+
+		void SelectDifficulty(difficulty);
+		std::vector<std::vector<Tile>> GenerateBoard();
 
 	public:
-		void TryChord(int, int);
-		
-		void SelectDifficulty(difficulty);
+		MineModel(difficulty setDifficulty);
 
+		void TryChord(int, int);
+		void OpenTile(int, int);
+		
 		int GetTotalMines();
 		int GetBoardWidth();
 		int GetBoardHeight();
 		boardState GetPlayState();
-
+		Tile GetTile(int, int);
+		Vector2 GetHovered();
+		difficulty GetChosenDifficulty();
 
 		void SetTileState(int,int,Tile::TileState);
-		void OpenTile(int,int);
-
-		Tile GetTile(int,int);
-
 		void SetHovered(int, int);
-		Vector2 GetHovered();
 
-		std::vector<std::vector<Tile>> GenerateBoard();
+
+
+
+
+		
 		
 	};
 	

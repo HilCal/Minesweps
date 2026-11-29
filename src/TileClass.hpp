@@ -9,7 +9,6 @@ namespace Mine {
 			Question,
 			Flagged,
 			Open,
-			
 		};
 	private:
 		TileState State;

@@ -6,6 +6,8 @@ namespace Mine {
 		static constexpr float Width{ 2400 };
 		static constexpr float TopMargin{ 100 };
 
+		static constexpr float buttonSize{ 80 };
+
 		static float GetCellSize(int);
 		static float GetSideMargin(int,int);
 	};
