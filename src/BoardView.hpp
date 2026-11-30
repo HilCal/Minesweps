@@ -21,9 +21,14 @@ namespace Mine {
             TextureAsset{ "FlaggedTile.png" },
         };
         
+        bool wantDrawDebug{false};
+
+        void DrawDebug();
+
 	public:
 		BoardView(MineModel&);
 
 		void DrawBoard();
+
 	};
 }

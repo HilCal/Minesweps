@@ -10,6 +10,50 @@ namespace Mine {
 		: model{ gameModel } {
 	};
 
+
+	void BoardView::DrawDebug() {
+		if (IsKeyDown(KEY_Q)) {
+			float tileSize = Window::GetCellSize(model.GetBoardHeight());
+			float sideMargin = Window::GetSideMargin(model.GetBoardHeight(), model.GetBoardWidth());
+			float offset = tileSize / 2;
+			for (int i{ 0 }; i < model.GetBoardWidth();i++) {
+				for (int j{ 0 }; j < model.GetBoardHeight();j++) {
+
+					float xPos{ sideMargin + tileSize * i + offset };
+					float yPos{ Window::TopMargin + tileSize * j + offset };
+
+					int imageIndex{ 0 };
+
+					Tile tile = model.GetTile(i, j);
+
+					if (tile.GetIsMine()) {
+						imageIndex = 9;
+					}
+					else {
+						imageIndex = tile.GetAdjacentMines();
+					}
+
+					const auto& TileImage = BoardView::TileImages[imageIndex];
+
+					int frameWidth = 300;
+					int frameHeight = 300;
+
+					// Source rectangle: rectangle piece of the texture to use for drawing
+					Rectangle sourceRec = { 0.0f, 0.0f, (float)frameWidth, (float)frameHeight };
+
+					// Destination rectangle: screen-coordinates rectangle to draw the source part of texture
+					// NOTE: Defines position on screen and scaling, set to center of screen with a scale x2
+					Rectangle destRec = { xPos,yPos , tileSize, tileSize };
+					{
+						DrawTexturePro(TileImage, sourceRec, destRec, { (float)destRec.width / 2, (float)destRec.height / 2 }, 0, Fade(LIGHTGRAY,0.75f));
+					}
+
+				}
+			}
+		}
+		
+	}
+
 	void BoardView::DrawBoard() {
 		float tileSize = Window::GetCellSize(model.GetBoardHeight());
 		float sideMargin = Window::GetSideMargin(model.GetBoardHeight(), model.GetBoardWidth());
@@ -76,6 +120,6 @@ namespace Mine {
 		
 			}
 		}
-		//DrawRectangle()
+		DrawDebug();
 	}
 }
