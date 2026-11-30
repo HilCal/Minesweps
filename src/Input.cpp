@@ -17,6 +17,14 @@ namespace Mine {
 
 	void Input::HandleInput() {
 
+		if (IsKeyPressed(KEY_P) || IsKeyPressed(KEY_ESCAPE)) {
+			model.PauseGame();
+		}
+	
+		if (model.GetPlayState() != MineModel::Playing) {
+			return;
+		}
+
 		int mouseX{ GetMouseX() };
 		int mouseY{ GetMouseY() };
 
@@ -55,13 +63,6 @@ namespace Mine {
 
 		int mouseTileX{ (int)((mouseX - sideMargin) / tileSize) };
 		int mouseTileY{ (int)((mouseY - Window::TopMargin) / tileSize) };
-
-
-
-		if (model.GetPlayState() != MineModel::Playing) {
-			return;
-		}
-
 
 
 		model.SetHovered(mouseTileX, mouseTileY);

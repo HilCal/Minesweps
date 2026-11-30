@@ -27,6 +27,17 @@ namespace Mine {
 			elapsedTime = 0;
 		}
 
+		void MineModel::PauseGame(){
+			switch (playState) {
+				case Paused:
+					playState = Playing;
+					break;
+				case Playing:
+					playState = Paused;
+					break;
+			}
+		}
+
 		void MineModel::IncrementTime() {
 			if (bombsGenerated == true && playState == Playing) {
 				elapsedTime += GetFrameTime();

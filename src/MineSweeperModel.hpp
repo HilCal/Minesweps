@@ -17,6 +17,7 @@ namespace Mine {
 
 		enum boardState {
 			Playing,
+			Paused,
 			Lost,
 			Won,
 		};
@@ -93,10 +94,11 @@ namespace Mine {
 
 		void ResetGame();
 
+		void PauseGame();
+
 		void IncrementTime();
 		void IncrementLeftClicks();
 		void IncrementRightClicks();
-
 
 		void SetTileState(int,int,Tile::TileState);
 		void SetHovered(int, int);

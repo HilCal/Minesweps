@@ -20,6 +20,11 @@ namespace Mine {
     void GameplayScreen::Update() {
         auto& game = GetContext().game;
         game.StartGame();
+
+        if (IsKeyPressed(KEY_P) || IsKeyPressed(KEY_ESCAPE)) {
+            RequestScreenChange<PauseOverlay>();
+            return;
+        }
     }
 
 

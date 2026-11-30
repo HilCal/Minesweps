@@ -50,12 +50,12 @@ namespace Mine {
 		int min = model.GetElapsedTime() / 60;
 		int sec = (int)model.GetElapsedTime() % 60;
 
-		DrawText(TextFormat("Timer: %02i:%02i ", min, sec), 25, 50, 50, BLACK);
+		DrawText(TextFormat("Timer: %02i:%02i ", min, sec), 25, 50, 50, WHITE);
 
 		if (model.GetPlayState() != MineModel::Playing) {
-			DrawText(TextFormat("# Of LeftClicks: %02i ", model.GetTotalLeftClicks()), 1000, 20, 25, BLACK);
-			DrawText(TextFormat("# Of RightClicks: %02i ", model.GetTotalRightClicks()), 1000, 60, 25, BLACK);
-			DrawText(TextFormat("# Of Chords: %02i ", model.GetTotalChords()), 1250, 20, 25, BLACK);
+			DrawText(TextFormat("# Of LeftClicks: %02i ", model.GetTotalLeftClicks()), 1000, 20, 25, WHITE);
+			DrawText(TextFormat("# Of RightClicks: %02i ", model.GetTotalRightClicks()), 1000, 60, 25, WHITE);
+			DrawText(TextFormat("# Of Chords: %02i ", model.GetTotalChords()), 1250, 20, 25, WHITE);
 		}
 	}
 
