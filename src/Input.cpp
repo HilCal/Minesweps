@@ -20,6 +20,11 @@ namespace Mine {
 		if (IsKeyPressed(KEY_P) || IsKeyPressed(KEY_ESCAPE)) {
 			model.PauseGame();
 		}
+
+		//early return if the game is pasued.
+		if (model.GetPlayState() == MineModel::Paused) {
+			return;
+		}
 	
 		int mouseX{ GetMouseX() };
 		int mouseY{ GetMouseY() };
@@ -35,6 +40,8 @@ namespace Mine {
 		{
 			model.ResetGame();
 		}
+
+
 
 
 		if (IsKeyReleased(KEY_ONE)) {
@@ -54,6 +61,7 @@ namespace Mine {
 			model.ResetGame();
 		}
 
+		//early return if you aren't playing. 
 		if (model.GetPlayState() != MineModel::Playing) {
 			return;
 		}

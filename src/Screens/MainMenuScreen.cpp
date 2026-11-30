@@ -37,8 +37,8 @@ namespace Mine {
     void MainMenuScreen::Draw() const {
         DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), DARKGRAY);
 
-        int titleWidth{ MeasureText("GLUTTONOUS KEY SMASHER", 60) };
-        DrawText("GLUTTONOUS KEY SMASHER",
+        int titleWidth{ MeasureText("Sweeper Of Mines", 60) };
+        DrawText("Sweeper Of Mines",
             GetScreenWidth() / 2 - titleWidth / 2,
             50,
             60,
