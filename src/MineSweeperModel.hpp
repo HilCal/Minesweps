@@ -25,7 +25,6 @@ namespace Mine {
 		int boardHeight{0};
 
 		int TotalMines{0};
-		int MinesLeft{0};
 		int FlagsPlaced{0};
 		int tilesRevealed{0};
 
@@ -65,9 +64,6 @@ namespace Mine {
 
 		void CheckWin();
 
-		void ResetModel();
-
-		void SelectDifficulty(difficulty);
 		std::vector<std::vector<Tile>> GenerateBoard();
 
 	public:
@@ -84,14 +80,11 @@ namespace Mine {
 		Vector2 GetHovered();
 		difficulty GetChosenDifficulty();
 
+		void ResetGame();
+
 		void SetTileState(int,int,Tile::TileState);
 		void SetHovered(int, int);
-
-
-
-
-
-		
+		void SelectDifficulty(difficulty);
 		
 	};
 	

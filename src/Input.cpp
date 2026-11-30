@@ -11,7 +11,26 @@ namespace Mine {
 
 	void Input::HandleInput() {
 
+		if (IsKeyReleased(KEY_R)) {
+			model.ResetGame();
+		}
 
+		if (IsKeyReleased(KEY_ONE)) {
+			model.SelectDifficulty(MineModel::Easy);
+			model.ResetGame();
+		}
+		else if (IsKeyReleased(KEY_TWO)) {
+			model.SelectDifficulty(MineModel::Medium);
+			model.ResetGame();
+		}
+		else if (IsKeyReleased(KEY_THREE)) {
+			model.SelectDifficulty(MineModel::Hard);
+			model.ResetGame();
+		}
+		else if (IsKeyReleased(KEY_FOUR)) {
+			model.SelectDifficulty(MineModel::Extreme);
+			model.ResetGame();
+		}
 
 		int mouseX{ GetMouseX() };
 		int mouseY{ GetMouseY() };

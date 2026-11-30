@@ -11,6 +11,16 @@ namespace Mine {
 			SelectDifficulty(chosenDifficulty);
 			GenerateBoard();
 		}
+
+
+		void MineModel::ResetGame() {
+			FlagsPlaced = 0;
+			tilesRevealed = 0;
+			GenerateBoard();
+			bombsGenerated = false;
+			playState = Playing;
+		}
+
 		
 		void MineModel::SelectDifficulty(difficulty chosenDifficulty) {
 			selectedDifficulty = chosenDifficulty;
