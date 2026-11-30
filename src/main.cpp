@@ -42,7 +42,7 @@
                 BeginDrawing();
 
                 if (context.game.HasStarted() == true) {
-                    context.game.inputReference.HandleInput();
+                    context.game.RunGame();
                 }
 
                 ClearBackground(BLACK);

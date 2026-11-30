@@ -24,9 +24,15 @@ namespace Mine {
 		int boardWidth{0};
 		int boardHeight{0};
 
-		int TotalMines{0};
-		int FlagsPlaced{0};
+		int totalMines{0};
+		int flagsPlaced{0};
 		int tilesRevealed{0};
+
+		int totalLeftClicks{ 0 };
+		int totalRightClicks{ 0 };
+		int totalChords{ 0 };
+
+		float elapsedTime{ 0 };
 
 		bool bombsGenerated{ false };
 
@@ -79,8 +85,12 @@ namespace Mine {
 		Tile GetTile(int, int);
 		Vector2 GetHovered();
 		difficulty GetChosenDifficulty();
+		float GetElapsedTime();
 
 		void ResetGame();
+
+		void IncrementTime();
+
 
 		void SetTileState(int,int,Tile::TileState);
 		void SetHovered(int, int);

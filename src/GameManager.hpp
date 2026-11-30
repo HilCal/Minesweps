@@ -18,6 +18,7 @@
 #include "BoardView.hpp"
 #include "Input.hpp"
 #include "MineSweeperModel.hpp"
+#include "TopBarView.hpp"
 
 namespace Mine {
     class GameManager {
@@ -26,6 +27,7 @@ namespace Mine {
         MineModel model;
         Input gameInput;
         BoardView view;
+        TopView uiView;
         
     public:
         GameManager(MineModel::difficulty);
@@ -35,6 +37,9 @@ namespace Mine {
         BoardView& viewReference;
         Input& inputReference;
         MineModel& modelReference;
+        TopView& uiViewReference;
+
+        void RunGame();
 
         // Getters for UI/rendering
         bool HasStarted() const { return gameStarted; }

@@ -9,6 +9,10 @@ namespace Mine {
 
 	}
 
+	bool Input::isButtonDown() {
+		return mouseLeftDown;
+	}
+
 	void Input::HandleInput() {
 
 		if (IsKeyReleased(KEY_R)) {
@@ -58,7 +62,12 @@ namespace Mine {
 			(mouseY < Window::Height))
 		{
 
-	
+			if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
+				mouseLeftDown = true;
+			}
+			else {
+				mouseLeftDown = false;
+			}
 
 			
 			// Attempt to chord where the mouse is

@@ -8,6 +8,7 @@
 #include "Window.hpp"
 #include "MineSweeperModel.hpp"
 #include "BoardView.hpp"
+#include "TopBarView.hpp"
 
 
 namespace Mine {
@@ -29,6 +30,7 @@ namespace Mine {
         DrawRectangle(0, 0, Window::Width, Window::TopMargin, DARKGRAY);
 
         game.viewReference.DrawBoard();
+        game.uiViewReference.DrawUI();
     }
 
 }

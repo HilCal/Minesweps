@@ -14,11 +14,27 @@ namespace Mine {
 
 
 		void MineModel::ResetGame() {
-			FlagsPlaced = 0;
+			flagsPlaced = 0;
 			tilesRevealed = 0;
 			GenerateBoard();
 			bombsGenerated = false;
 			playState = Playing;
+
+			totalLeftClicks = 0;
+			totalRightClicks = 0;
+			totalChords = 0;
+
+			elapsedTime = 0;
+		}
+
+		void MineModel::IncrementTime() {
+			if (bombsGenerated == true && playState == Playing) {
+				elapsedTime += GetFrameTime();
+			}
+		}
+
+		float MineModel::GetElapsedTime() {
+			return elapsedTime;
 		}
 
 		
@@ -27,7 +43,7 @@ namespace Mine {
 
 			boardWidth = Difficulties.at(selectedDifficulty).width;
 			boardHeight = Difficulties.at(selectedDifficulty).height;
-			TotalMines = Difficulties.at(selectedDifficulty).numOfMines;
+			totalMines = Difficulties.at(selectedDifficulty).numOfMines;
 		}
 
 		int MineModel::GetTotalMines() {
@@ -146,7 +162,7 @@ namespace Mine {
 
 		void MineModel::CheckWin() {
 			tilesRevealed++;
-			if (tilesRevealed >= (boardWidth * boardHeight) - TotalMines) {
+			if (tilesRevealed >= (boardWidth * boardHeight) - totalMines) {
 				for (int i{ 0 }; i < boardWidth;i++) {
 					for (int j{ 0 }; j < boardHeight;j++) {
 						if (TileBoard[i][j].GetIsMine() == true) {
@@ -212,7 +228,7 @@ namespace Mine {
 					MinesMade++;
 				}
 
-			} while (MinesMade < TotalMines);
+			} while (MinesMade < totalMines);
 		}
 	
 
