@@ -91,6 +91,7 @@ namespace Mine {
 		int GetTotalLeftClicks();
 		int GetTotalRightClicks();
 		int GetTotalChords();
+		int GetMinesLeft();
 
 		void ResetGame();
 
@@ -99,6 +100,8 @@ namespace Mine {
 		void IncrementTime();
 		void IncrementLeftClicks();
 		void IncrementRightClicks();
+
+		void UpdateFlagsPlaced(int);
 
 		void SetTileState(int,int,Tile::TileState);
 		void SetHovered(int, int);

@@ -52,6 +52,10 @@ namespace Mine {
 			totalRightClicks++;
 		}
 
+		void MineModel::UpdateFlagsPlaced(int flagDelta) {
+			flagsPlaced += flagDelta;
+		}
+
 		int MineModel::GetTotalLeftClicks() {
 			return totalLeftClicks;
 		}
@@ -77,6 +81,10 @@ namespace Mine {
 
 		int MineModel::GetTotalMines() {
 			return Difficulties.at(selectedDifficulty).numOfMines;
+		}
+
+		int MineModel::GetMinesLeft() {
+			return Difficulties.at(selectedDifficulty).numOfMines - flagsPlaced;
 		}
 	
 		int MineModel::GetBoardWidth() {

@@ -21,10 +21,6 @@ namespace Mine {
 			model.PauseGame();
 		}
 	
-		if (model.GetPlayState() != MineModel::Playing) {
-			return;
-		}
-
 		int mouseX{ GetMouseX() };
 		int mouseY{ GetMouseY() };
 
@@ -56,6 +52,10 @@ namespace Mine {
 		else if (IsKeyReleased(KEY_FOUR)) {
 			model.SelectDifficulty(MineModel::Extreme);
 			model.ResetGame();
+		}
+
+		if (model.GetPlayState() != MineModel::Playing) {
+			return;
 		}
 
 		float sideMargin = Window::GetSideMargin(model.GetBoardHeight(), model.GetBoardWidth());
@@ -90,26 +90,31 @@ namespace Mine {
 				return;
 			}
 			
+			//Click and open Tile
 			if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
 				model.OpenTile(mouseTileX, mouseTileY);
 				model.IncrementLeftClicks();
 			}
 
+			//Attempt to flag Tile
 			if (IsMouseButtonReleased(MOUSE_BUTTON_RIGHT)) {
 				switch (model.GetTile(mouseTileX, mouseTileY).GetState()) {
 				case Tile::Hidden:
 					model.SetTileState(mouseTileX, mouseTileY, Tile::Flagged);
+					model.UpdateFlagsPlaced(1);
 					break;
 				case Tile::Question:
 					model.SetTileState(mouseTileX, mouseTileY, Tile::Flagged);
 					break;
 				case Tile::Flagged:
 					model.SetTileState(mouseTileX, mouseTileY, Tile::Hidden);
+					model.UpdateFlagsPlaced(-1);
 					break;
 				}
 				model.IncrementRightClicks();
 			}
 
+			//Attempt to Question Tile
 			if (IsMouseButtonReleased(MOUSE_BUTTON_MIDDLE)) {
 				switch (model.GetTile(mouseTileX, mouseTileY).GetState()) {
 				case Tile::Hidden:
