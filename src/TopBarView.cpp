@@ -31,5 +31,23 @@ namespace Mine {
 				imageIndex = 3;
 				break;
 		}
+
+		const auto& IconImage = TopView::IconImages[imageIndex];
+
+		int frameWidth = 300;
+		int frameHeight = 300;
+
+		// Source rectangle: rectangle piece of the texture to use for drawing
+		Rectangle sourceRec = { 0.0f, 0.0f, (float)frameWidth, (float)frameHeight };
+
+		// Destination rectangle: screen-coordinates rectangle to draw the source part of texture
+		// NOTE: Defines position on screen and scaling, set to center of screen with a scale x2
+		Rectangle destRec = {
+			Window::buttonXPos,
+			Window::buttonYPos ,
+			Window::buttonSize,
+			Window::buttonSize };
+
+		DrawTexturePro(IconImage,sourceRec,destRec, { (float)destRec.width / 2, (float)destRec.height / 2 },0,WHITE);
 	}
 }

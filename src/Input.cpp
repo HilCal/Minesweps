@@ -15,9 +15,21 @@ namespace Mine {
 
 	void Input::HandleInput() {
 
-		if (IsKeyReleased(KEY_R)) {
+		int mouseX{ GetMouseX() };
+		int mouseY{ GetMouseY() };
+
+		//Only only check for the click inputs if the mouse is actually within the board
+		if (
+			(mouseX > Window::buttonXPos - Window::buttonSize / 2) &&
+			(mouseX < Window::buttonXPos + Window::buttonSize / 2) &&
+			(mouseY > Window::buttonYPos - Window::buttonSize / 2) &&
+			(mouseY < Window::buttonYPos + Window::buttonSize /2) && 
+			(IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) ||
+			(IsKeyReleased(KEY_R)))
+		{
 			model.ResetGame();
 		}
+
 
 		if (IsKeyReleased(KEY_ONE)) {
 			model.SelectDifficulty(MineModel::Easy);
@@ -35,9 +47,6 @@ namespace Mine {
 			model.SelectDifficulty(MineModel::Extreme);
 			model.ResetGame();
 		}
-
-		int mouseX{ GetMouseX() };
-		int mouseY{ GetMouseY() };
 
 		float sideMargin = Window::GetSideMargin(model.GetBoardHeight(), model.GetBoardWidth());
 		float tileSize = Window::GetCellSize(model.GetBoardHeight());

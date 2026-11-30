@@ -10,7 +10,7 @@ namespace Mine {
 		Input& gameInput;
 
         std::array<TextureAsset, 4> IconImages{
-            TextureAsset{ "Normal.png" },
+            TextureAsset{ "NormalFace.png" },
             TextureAsset{ "Suspense.png" },
             TextureAsset{ "Win.png" },
             TextureAsset{ "Lose.png" },
