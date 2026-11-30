@@ -33,6 +33,24 @@ namespace Mine {
 			}
 		}
 
+		void MineModel::IncrementLeftClicks() {
+			totalLeftClicks++;
+		}
+
+		void MineModel::IncrementRightClicks() {
+			totalRightClicks++;
+		}
+
+		int MineModel::GetTotalLeftClicks() {
+			return totalLeftClicks;
+		}
+		int MineModel::GetTotalRightClicks() {
+			return totalRightClicks;
+		}
+		int MineModel::GetTotalChords() {
+			return totalChords;
+		}
+
 		float MineModel::GetElapsedTime() {
 			return elapsedTime;
 		}
@@ -158,6 +176,7 @@ namespace Mine {
 			if (adjacentFlags == TileBoard[xIndex][yIndex].GetAdjacentMines()) {
 				ClearsAdjacents(xIndex, yIndex);
 			}
+			totalChords++;
 		}
 
 		void MineModel::CheckWin() {

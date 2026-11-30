@@ -16,6 +16,9 @@ namespace Mine {
             TextureAsset{ "Lose.png" },
         };
 
+		void DrawImage();
+		void DrawUIText();
+
 	public:
 		TopView(MineModel&,Input&);
 

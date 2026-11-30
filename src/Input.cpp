@@ -13,6 +13,8 @@ namespace Mine {
 		return mouseLeftDown;
 	}
 
+	
+
 	void Input::HandleInput() {
 
 		int mouseX{ GetMouseX() };
@@ -89,6 +91,7 @@ namespace Mine {
 			
 			if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
 				model.OpenTile(mouseTileX, mouseTileY);
+				model.IncrementLeftClicks();
 			}
 
 			if (IsMouseButtonReleased(MOUSE_BUTTON_RIGHT)) {
@@ -103,6 +106,7 @@ namespace Mine {
 					model.SetTileState(mouseTileX, mouseTileY, Tile::Hidden);
 					break;
 				}
+				model.IncrementRightClicks();
 			}
 
 			if (IsMouseButtonReleased(MOUSE_BUTTON_MIDDLE)) {

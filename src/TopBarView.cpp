@@ -10,26 +10,21 @@ namespace Mine {
 	{
 	};
 
-	void TopView::DrawUI() {
-		int min = model.GetElapsedTime() / 60;
-		int sec = (int)model.GetElapsedTime() % 60;
-		
-		DrawText(TextFormat("Timer: %02i:%02i ", min,sec),25,50,50,BLACK);
-
+	void TopView::DrawImage() {
 		int imageIndex{ 0 };
 
 		switch (model.GetPlayState()) {
-			case MineModel::Playing:
-				if (gameInput.isButtonDown() == true) {
-					imageIndex = 1;
-				}
-				break;
-			case MineModel::Won:
-				imageIndex = 2;
-				break;
-			case MineModel::Lost:
-				imageIndex = 3;
-				break;
+		case MineModel::Playing:
+			if (gameInput.isButtonDown() == true) {
+				imageIndex = 1;
+			}
+			break;
+		case MineModel::Won:
+			imageIndex = 2;
+			break;
+		case MineModel::Lost:
+			imageIndex = 3;
+			break;
 		}
 
 		const auto& IconImage = TopView::IconImages[imageIndex];
@@ -48,6 +43,27 @@ namespace Mine {
 			Window::buttonSize,
 			Window::buttonSize };
 
-		DrawTexturePro(IconImage,sourceRec,destRec, { (float)destRec.width / 2, (float)destRec.height / 2 },0,WHITE);
+		DrawTexturePro(IconImage, sourceRec, destRec, { (float)destRec.width / 2, (float)destRec.height / 2 }, 0, WHITE);
+	}
+
+	void TopView::DrawUIText() {
+		int min = model.GetElapsedTime() / 60;
+		int sec = (int)model.GetElapsedTime() % 60;
+
+		DrawText(TextFormat("Timer: %02i:%02i ", min, sec), 25, 50, 50, BLACK);
+
+		if (model.GetPlayState() != MineModel::Playing) {
+			DrawText(TextFormat("# Of LeftClicks: %02i ", model.GetTotalLeftClicks()), 1000, 20, 25, BLACK);
+			DrawText(TextFormat("# Of RightClicks: %02i ", model.GetTotalRightClicks()), 1000, 60, 25, BLACK);
+			DrawText(TextFormat("# Of Chords: %02i ", model.GetTotalChords()), 1250, 20, 25, BLACK);
+		}
+	}
+
+	void TopView::DrawUI() {
+		
+		DrawUIText();
+
+		DrawImage();
+		
 	}
 }

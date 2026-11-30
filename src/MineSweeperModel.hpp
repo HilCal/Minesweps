@@ -87,9 +87,15 @@ namespace Mine {
 		difficulty GetChosenDifficulty();
 		float GetElapsedTime();
 
+		int GetTotalLeftClicks();
+		int GetTotalRightClicks();
+		int GetTotalChords();
+
 		void ResetGame();
 
 		void IncrementTime();
+		void IncrementLeftClicks();
+		void IncrementRightClicks();
 
 
 		void SetTileState(int,int,Tile::TileState);
