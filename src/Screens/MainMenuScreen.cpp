@@ -1,6 +1,7 @@
 #include "MainMenuScreen.hpp"
 #include "OptionsOverlay.hpp"
 #include "GameplayScreen.hpp"
+#include "DifficultyScreen.hpp"
 #include <raylib.h>
 namespace Mine {
     MainMenuScreen::MainMenuScreen(GameContext& context)
@@ -9,12 +10,12 @@ namespace Mine {
 
     void MainMenuScreen::Update() {
         // Navigate menu
-        if (IsKeyPressed(KEY_UP)) {
+        if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_W)) {
             // Adding options.size() before subtracting 1 wraps from the first
             // option to the last without ever going below zero.
             selectedOption = (selectedOption + options.size() - 1) % options.size();
         }
-        if (IsKeyPressed(KEY_DOWN)) {
+        if (IsKeyPressed(KEY_DOWN)||IsKeyPressed(KEY_A)) {
             selectedOption = (selectedOption + 1) % options.size();
         }
 
@@ -22,12 +23,9 @@ namespace Mine {
         if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE)) {
             switch (selectedOption) {
             case 0:  // Play
-                RequestScreenChange<GameplayScreen>();
+                RequestScreenChange<DifficultyScreen>();
                 break;
-            case 1:  // Options
-                RequestScreenChange<OptionsOverlay>();
-                break;
-            case 2:  // Exit
+            case 1:  // Exit
                 RequestExit();
                 break;
             }

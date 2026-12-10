@@ -78,6 +78,7 @@ namespace Mine {
 			boardWidth = Difficulties.at(selectedDifficulty).width;
 			boardHeight = Difficulties.at(selectedDifficulty).height;
 			totalMines = Difficulties.at(selectedDifficulty).numOfMines;
+			ResetGame();
 		}
 
 		int MineModel::GetTotalMines() {
