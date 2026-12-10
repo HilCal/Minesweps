@@ -5,6 +5,7 @@
 namespace Mine {
 	class BoardView {
 		MineModel& model;
+
         std::array<TextureAsset, 13> TileImages{
             TextureAsset{ "0.png" },
             TextureAsset{ "1.png" },
@@ -22,7 +23,6 @@ namespace Mine {
         };
         
         bool wantDrawDebug{false};
-
         void DrawDebug();
 
 	public:

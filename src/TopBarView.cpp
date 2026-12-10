@@ -10,14 +10,15 @@ namespace Mine {
 	{
 	};
 
-	void TopView::SetLargeText(bool wantAccessibleText)
-	{
-		wantLargeText = wantAccessibleText;
-	}
-
-	void TopView::DrawImage() {
+	//Draws the emoji icon at the top of the screen
+	void TopView::DrawImage() { 
 		int imageIndex{ 0 };
 
+		//Determines what face to draw the icon
+		// Default - Neutral
+		// Mouse is currently pressed down - Worried
+		// Won - Sunglasses
+		// Lose - Crossed out eyes
 		switch (model.GetPlayState()) {
 		case MineModel::Playing:
 			if (gameInput.isButtonDown() == true) {
@@ -47,7 +48,7 @@ namespace Mine {
 			Window::buttonYPos ,
 			Window::buttonSize,
 			Window::buttonSize };
-
+		
 		DrawTexturePro(IconImage, sourceRec, destRec, { (float)destRec.width / 2, (float)destRec.height / 2 }, 0, WHITE);
 	}
 
@@ -55,21 +56,21 @@ namespace Mine {
 		int min = model.GetElapsedTime() / 60;
 		int sec = (int)model.GetElapsedTime() % 60;
 
-		DrawText(TextFormat("Timer: %02i:%02i ", min, sec), 23, 10, 30 * Window::GetFontScale(wantLargeText), WHITE);
+		// Displays Time Elapsed and the Mines left.
+		DrawText(TextFormat("Timer: %02i:%02i ", min, sec), 23, 10, 45, WHITE);
+		DrawText(TextFormat("Mines Left: %02i ", model.GetMinesLeft()), 25, 50, 45, WHITE);
 
-		DrawText(TextFormat("Mines Left: %02i ", model.GetMinesLeft()), 25, 50, 30 * Window::GetFontScale(wantLargeText), WHITE);
-
+		// Displays the player stats when the game is over or when its paused.
 		if (model.GetPlayState() != MineModel::Playing) {
-			DrawText(TextFormat("# LClicks: %02i ", model.GetTotalLeftClicks()), 875, 12.5, 30 * Window::GetFontScale(wantLargeText), WHITE);
-			DrawText(TextFormat("# RClicks: %02i ", model.GetTotalRightClicks()), 875, 57.5, 30 * Window::GetFontScale(wantLargeText), WHITE);
-			DrawText(TextFormat("# Chords: %02i ", model.GetTotalChords()), 1225, 20, 30 * Window::GetFontScale(wantLargeText), WHITE);
+			DrawText(TextFormat("# LClicks: %02i ", model.GetTotalLeftClicks()), 875, 12.5, 45, WHITE);
+			DrawText(TextFormat("# RClicks: %02i ", model.GetTotalRightClicks()), 875, 57.5, 45, WHITE);
+			DrawText(TextFormat("# Chords: %02i ", model.GetTotalChords()), 1225, 20, 45, WHITE);
 		}
 	}
 
 	void TopView::DrawUI() {
 		
 		DrawUIText();
-
 		DrawImage();
 		
 	}

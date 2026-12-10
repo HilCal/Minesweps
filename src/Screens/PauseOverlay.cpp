@@ -47,6 +47,13 @@ namespace Mine {
             GetScreenHeight() / 2 + 350,
             50,
             WHITE);
+
+        int ResetWidth{ MeasureText("Press R in game to quickly Restart", 50) };
+        DrawText("Press R in game to quickly Restart",
+            GetScreenWidth() / 2 - ResetWidth / 2,
+            GetScreenHeight() / 2 + 300,
+            50,
+            WHITE);
     }
 
 }

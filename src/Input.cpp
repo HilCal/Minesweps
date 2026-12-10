@@ -5,9 +5,7 @@
 #include <iostream>
 namespace Mine {
 
-	Input::Input(MineModel& model) : model{ model } {
-
-	}
+	Input::Input(MineModel& model) : model{ model } {};
 
 	bool Input::isButtonDown() {
 		return mouseLeftDown;
@@ -17,42 +15,44 @@ namespace Mine {
 		int keyboardDeltaX{ 0 };
 		int keyboardDeltaY{ 0 };
 
+		// Moves the selected tile around
+		// Enables keyboard input override which disables mouse input until the mouse is moved again
 		if (IsKeyReleased(KEY_UP)|| IsKeyReleased(KEY_W)) {
 			wantKeyboardOverride = true;
-			if ((model.GetHovered().y - 1 < 0) == false) {
+			if ((model.GetSelected().y - 1 < 0) == false) {
 				keyboardDeltaY--;
 			}
 		}
 		if (IsKeyReleased(KEY_LEFT) || IsKeyReleased(KEY_A)) {
 			wantKeyboardOverride = true;
-			if ((model.GetHovered().x - 1 < 0) == false) {
+			if ((model.GetSelected().x - 1 < 0) == false) {
 				keyboardDeltaX--;
 			}
 		}
 		if (IsKeyReleased(KEY_DOWN) || IsKeyReleased(KEY_S)) {
 			wantKeyboardOverride = true;
-			if ((model.GetHovered().y + 1 > model.GetBoardHeight()-1) == false) {
+			if ((model.GetSelected().y + 1 > model.GetBoardHeight()-1) == false) {
 				keyboardDeltaY++;
 			}
 		}
 		if (IsKeyReleased(KEY_RIGHT) || IsKeyReleased(KEY_D)) {
 			wantKeyboardOverride = true;
-			if ((model.GetHovered().x + 1 > model.GetBoardWidth()-1) == false) {
+			if ((model.GetSelected().x + 1 > model.GetBoardWidth()-1) == false) {
 				keyboardDeltaX++;
 			}
 		}
 
-		int keyBoardTileX{ (int)model.GetHovered().x + keyboardDeltaX };
-		int keyBoardTileY{ (int)model.GetHovered().y + keyboardDeltaY };
+		int keyBoardTileX{ (int)model.GetSelected().x + keyboardDeltaX };
+		int keyBoardTileY{ (int)model.GetSelected().y + keyboardDeltaY };
 
-		if (wantKeyboardOverride == true) {
-			model.SetHovered(keyBoardTileX,keyBoardTileY);
+		if (wantKeyboardOverride == true) { // Checks if keyboard input is wanted and moves the selected tile, otherwise return early.
+			model.SetSelected(keyBoardTileX,keyBoardTileY);
 		}
 		else {
 			return;
 		}
 
-		if (IsKeyReleased(KEY_SPACE)) {
+		if (IsKeyReleased(KEY_SPACE)) { // On Pressing spacebar, open tile or attempt to chord if its an open tile
 			PlaySound(ClickSound);
 			if (model.GetTile(keyBoardTileX, keyBoardTileY).GetState() == Tile::Open) {
 				model.TryChord(keyBoardTileX, keyBoardTileY);
@@ -61,10 +61,12 @@ namespace Mine {
 				model.OpenTile(keyBoardTileX, keyBoardTileY);
 				model.IncrementLeftClicks();
 			}
-		}else if (IsKeyReleased(KEY_ENTER)) {
+		}else if (IsKeyReleased(KEY_ENTER)) { // On Pressing ENTER, try to chord the tile selected
+			PlaySound(ClickSound);
 			model.TryChord(keyBoardTileX, keyBoardTileY);
-		}else if (IsKeyReleased(KEY_F)) {
-			switch (model.GetTile(keyBoardTileX, keyBoardTileY).GetState()) {
+		}else if (IsKeyReleased(KEY_F)) { //On pressing F, Flag/remove flag on the selected Tile
+
+			switch (model.GetTile(keyBoardTileX, keyBoardTileY).GetState()) { 
 			case Tile::Hidden:
 				model.SetTileState(keyBoardTileX, keyBoardTileY, Tile::Flagged);
 				PlaySound(FlagSounds[0]);
@@ -79,9 +81,10 @@ namespace Mine {
 				model.UpdateFlagsPlaced(-1);
 				break;
 			}
+
 			model.IncrementRightClicks();
 			
-		}else if (IsKeyReleased(KEY_Q)) {
+		}else if (IsKeyReleased(KEY_D)) {//On pressing , Question/emove Question on the selected Tile
 			switch (model.GetTile(keyBoardTileX, keyBoardTileY).GetState()) {
 			case Tile::Hidden:
 				model.SetTileState(keyBoardTileX, keyBoardTileY, Tile::Question);
@@ -97,7 +100,6 @@ namespace Mine {
 	
 
 	void Input::HandleInput() {
-
 		
 
 		if (IsKeyPressed(KEY_P) || IsKeyPressed(KEY_ESCAPE)) {
@@ -112,26 +114,20 @@ namespace Mine {
 		int mouseX{ GetMouseX() };
 		int mouseY{ GetMouseY() };
 
-
-		
-
-		
-		
-
-		//Only only check for the click inputs if the mouse is actually within the board
+		//Checks for if the player is over the face button to reset the game.
 		if (
 			(mouseX > Window::buttonXPos - Window::buttonSize / 2) &&
 			(mouseX < Window::buttonXPos + Window::buttonSize / 2) &&
 			(mouseY > Window::buttonYPos - Window::buttonSize / 2) &&
 			(mouseY < Window::buttonYPos + Window::buttonSize /2) && 
 			(IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) ||
-			(IsKeyReleased(KEY_R)))
+			(IsKeyReleased(KEY_R))) //Also resets the game when the R key is pressed.
 		{
 			model.ResetGame();
 		}
 
 
-
+		// If the 1-4 keys are pressed, reset the board with a new difficulty corresponding to the number.
 		if (IsKeyReleased(KEY_ONE)) {
 			model.SelectDifficulty(MineModel::Easy);
 			model.ResetGame();
@@ -151,27 +147,29 @@ namespace Mine {
 
 		
 
-		//early return if you aren't playing. 
+		// Early return if you aren't playing. 
 		if (model.GetPlayState() != MineModel::Playing) {
 			return;
 		}
 
+		// Disables the keyboard override if the mouse has been moved since last frame.
 		if ((GetMouseDelta().x == 0 && GetMouseDelta().y == 0) == false) {
 			wantKeyboardOverride = false;
 		}
-		else {
-			if (model.GetHovered().x < 0 ||
-				model.GetHovered().x > model.GetBoardWidth() - 1 ||
-				model.GetHovered().y < 0 ||
-				model.GetHovered().y > model.GetBoardHeight() - 1) {
-				model.SetHovered(0, 0);
+		else { 
+			// If keyboard override is enabled and the selected tile is off the board, reset it back to (0,0).
+			if (model.GetSelected().x < 0 ||
+				model.GetSelected().x > model.GetBoardWidth() - 1 ||
+				model.GetSelected().y < 0 ||
+				model.GetSelected().y > model.GetBoardHeight() - 1) {
+				model.SetSelected(0, 0);
 			}
 		}
 
-		KeyBoardInput();
+		KeyBoardInput(); 
 
 
-
+		// Prevents keyboard input if the keyboard override is enabled.
 		if (wantKeyboardOverride == true) {
 			return;
 		}
@@ -183,7 +181,7 @@ namespace Mine {
 		int mouseTileY{ (int)((mouseY - Window::TopMargin) / tileSize) };
 
 
-		model.SetHovered(mouseTileX, mouseTileY);
+		model.SetSelected(mouseTileX, mouseTileY);
 
 		//Only only check for the click inputs if the mouse is actually within the board
 		if ((mouseX > sideMargin) &&
