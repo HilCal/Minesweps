@@ -10,6 +10,11 @@ namespace Mine {
 	{
 	};
 
+	void TopView::SetLargeText(bool wantAccessibleText)
+	{
+		wantLargeText = wantAccessibleText;
+	}
+
 	void TopView::DrawImage() {
 		int imageIndex{ 0 };
 
@@ -50,14 +55,14 @@ namespace Mine {
 		int min = model.GetElapsedTime() / 60;
 		int sec = (int)model.GetElapsedTime() % 60;
 
-		DrawText(TextFormat("Timer: %02i:%02i ", min, sec), 23, 20, 30, WHITE);
+		DrawText(TextFormat("Timer: %02i:%02i ", min, sec), 23, 10, 30 * Window::GetFontScale(wantLargeText), WHITE);
 
-		DrawText(TextFormat("Mines Left: %02i ", model.GetMinesLeft()), 25, 50, 30, WHITE);
+		DrawText(TextFormat("Mines Left: %02i ", model.GetMinesLeft()), 25, 50, 30 * Window::GetFontScale(wantLargeText), WHITE);
 
 		if (model.GetPlayState() != MineModel::Playing) {
-			DrawText(TextFormat("# Of LeftClicks: %02i ", model.GetTotalLeftClicks()), 1000, 20, 30, WHITE);
-			DrawText(TextFormat("# Of RightClicks: %02i ", model.GetTotalRightClicks()), 1000, 60, 30, WHITE);
-			DrawText(TextFormat("# Of Chords: %02i ", model.GetTotalChords()), 1325, 20, 30, WHITE);
+			DrawText(TextFormat("# LClicks: %02i ", model.GetTotalLeftClicks()), 875, 12.5, 30 * Window::GetFontScale(wantLargeText), WHITE);
+			DrawText(TextFormat("# RClicks: %02i ", model.GetTotalRightClicks()), 875, 57.5, 30 * Window::GetFontScale(wantLargeText), WHITE);
+			DrawText(TextFormat("# Chords: %02i ", model.GetTotalChords()), 1225, 20, 30 * Window::GetFontScale(wantLargeText), WHITE);
 		}
 	}
 

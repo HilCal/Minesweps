@@ -10,7 +10,7 @@ namespace Mine {
 	}
 
 	float Window::GetFontScale(bool wantLargeFont) {
-		if (wantLargeFont == true) {
+		if (wantLargeFont == false) {
 			return 1;
 		}
 		return largeFontScale;

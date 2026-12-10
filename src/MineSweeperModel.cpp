@@ -14,6 +14,7 @@ namespace Mine {
 
 
 		void MineModel::ResetGame() {
+			SetHovered(0, 0);
 			flagsPlaced = 0;
 			tilesRevealed = 0;
 			GenerateBoard();
@@ -155,6 +156,10 @@ namespace Mine {
 		}
 
 		void MineModel::OpenTile(int xIndex, int yIndex) {
+			if (xIndex < 0 || xIndex > boardWidth - 1 || yIndex < 0 || yIndex > boardHeight - 1) {
+				return;
+			}
+
 			if (bombsGenerated == false) {
 				SetDisallowedTiles(xIndex,yIndex);
 				PlaceBombs();

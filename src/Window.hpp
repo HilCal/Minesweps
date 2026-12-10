@@ -10,8 +10,11 @@ namespace Mine {
 		static constexpr float buttonXPos{ 800 };
 		static constexpr float buttonYPos{ 50 };
 
+		static constexpr float largeFontScale{ 1.5f };
+
 		static float GetCellSize(int);
 		static float GetSideMargin(int,int);
+		static float GetFontScale(bool);
 	};
 
 }

@@ -69,7 +69,7 @@ namespace Mine {
 				Color tileColour{ WHITE };
 
 				if ((int)model.GetHovered().x == i && (int)model.GetHovered().y == j) {
-					tileColour = YELLOW ;
+					tileColour = GOLD ;
 				}
 				
 				int imageIndex{0};
@@ -87,7 +87,7 @@ namespace Mine {
 						imageIndex = 12;
 						break;
 					case Tile::Open:
-						tileColour = WHITE;
+						//tileColour = WHITE;
 						if (tile.GetIsMine()) {
 							imageIndex = 9;
 						}

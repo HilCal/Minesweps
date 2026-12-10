@@ -19,8 +19,12 @@ namespace Mine {
 		void DrawImage();
 		void DrawUIText();
 
+		bool wantLargeText;
+
 	public:
 		TopView(MineModel&,Input&);
+
+		void SetLargeText(bool);
 
 		void DrawUI();
 	};
