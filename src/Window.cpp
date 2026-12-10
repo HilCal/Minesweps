@@ -8,4 +8,11 @@ namespace Mine {
 	float Window::GetSideMargin(int BoardHieght,int BoardWidth) {
 		return (Window::Width - Window::GetCellSize(BoardHieght) * BoardWidth) / 2;
 	}
+
+	float Window::GetFontScale(bool wantLargeFont) {
+		if (wantLargeFont == true) {
+			return 1;
+		}
+		return largeFontScale;
+	}
 }

@@ -9,26 +9,26 @@
 #include "BoardView.hpp"    
 #include "Input.hpp"
 #include <iostream>
-#include "Holder.hpp"
 
 #if defined(PLATFORM_WEB)
 #include <emscripten/emscripten.h>
 #endif
 
-    Mine::hold* holder;
+    Mine::GameContext* context;
+    Mine::ScreenManager* screenManager;
 
 
     void UpdateDrawFrame() {
-        holder->screenManager.Update();
+        screenManager->Update();
 
         BeginDrawing();
 
-        if (holder->context.game.HasStarted() == true) {
-            holder->context.game.RunGame();
+        if (context->game.HasStarted() == true) {
+            context->game.RunGame();
         }
 
         ClearBackground(BLACK);
-        holder->screenManager.Draw();
+        screenManager->Draw();
         EndDrawing();
     }
 
@@ -54,16 +54,14 @@
             // created after InitWindow() and InitAudioDevice() so that textures
             // and sounds can be loaded.
 
-            holder = new Mine::hold{};
+            context = new Mine::GameContext{ Mine::MineModel::Medium };
 
-            //context = new Mine::GameContext{ Mine::MineModel::Medium };
+            screenManager = new Mine::ScreenManager{ *context };
 
-            //screenManager = new Mine::ScreenManager{ context };
-
-            holder->screenManager.SetInitialScreen<Mine::LogoScreen>("Sweeper Of Mines", 3.0f);
+            screenManager->SetInitialScreen<Mine::LogoScreen>("Sweeper Of Mines", 3.0f);
 
             SetTargetFPS(60);
-            while (!WindowShouldClose() && !holder->screenManager.ShouldExit())
+            while (!WindowShouldClose() && !screenManager->ShouldExit())
             {
                 UpdateDrawFrame();
             }
