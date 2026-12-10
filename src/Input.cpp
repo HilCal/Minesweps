@@ -53,6 +53,7 @@ namespace Mine {
 		}
 
 		if (IsKeyReleased(KEY_SPACE)) {
+			PlaySound(ClickSound);
 			if (model.GetTile(keyBoardTileX, keyBoardTileY).GetState() == Tile::Open) {
 				model.TryChord(keyBoardTileX, keyBoardTileY);
 			}
@@ -66,6 +67,7 @@ namespace Mine {
 			switch (model.GetTile(keyBoardTileX, keyBoardTileY).GetState()) {
 			case Tile::Hidden:
 				model.SetTileState(keyBoardTileX, keyBoardTileY, Tile::Flagged);
+				PlaySound(FlagSounds[0]);
 				model.UpdateFlagsPlaced(1);
 				break;
 			case Tile::Question:
@@ -73,6 +75,7 @@ namespace Mine {
 				break;
 			case Tile::Flagged:
 				model.SetTileState(keyBoardTileX, keyBoardTileY, Tile::Hidden);
+				PlaySound(FlagSounds[1]);
 				model.UpdateFlagsPlaced(-1);
 				break;
 			}
@@ -193,12 +196,14 @@ namespace Mine {
 			// Only works if you press down both mouse buttons at the same time AND you are over an revealed tile
 			if (( (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) || (IsMouseButtonDown(MOUSE_BUTTON_RIGHT) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)))
 				&& model.GetTile(mouseTileX, mouseTileY).GetState() == Tile::Open){
+				PlaySound(ClickSound);
 				model.TryChord(mouseTileX, mouseTileY);
 				return;
 			}
 			
 			//Click and open Tile
 			if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
+				PlaySound(ClickSound);
 				model.OpenTile(mouseTileX, mouseTileY);
 				model.IncrementLeftClicks();
 			}
@@ -208,6 +213,7 @@ namespace Mine {
 				switch (model.GetTile(mouseTileX, mouseTileY).GetState()) {
 				case Tile::Hidden:
 					model.SetTileState(mouseTileX, mouseTileY, Tile::Flagged);
+					PlaySound(FlagSounds[0]);
 					model.UpdateFlagsPlaced(1);
 					break;
 				case Tile::Question:
@@ -215,6 +221,7 @@ namespace Mine {
 					break;
 				case Tile::Flagged:
 					model.SetTileState(mouseTileX, mouseTileY, Tile::Hidden);
+					PlaySound(FlagSounds[1]);
 					model.UpdateFlagsPlaced(-1);
 					break;
 				}

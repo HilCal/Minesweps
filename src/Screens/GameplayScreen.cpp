@@ -18,6 +18,9 @@ namespace Mine {
 
     // Update is acting as the Controller and the GameManager is the Model.
     void GameplayScreen::Update() {
+        if (!IsSoundPlaying(Music)) {
+            PlaySound(Music);
+        }
         auto& game = GetContext().game;
         game.StartGame();
 
