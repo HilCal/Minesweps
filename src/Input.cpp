@@ -113,19 +113,9 @@ namespace Mine {
 		int mouseY{ GetMouseY() };
 
 
-		KeyBoardInput();
+		
 
-		if ((GetMouseDelta().x == 0 && GetMouseDelta().y == 0) == false) {
-			wantKeyboardOverride = false;
-		}
-		else {
-			if (model.GetHovered().x < 0 || 
-				model.GetHovered().x > model.GetBoardWidth() - 1 || 
-				model.GetHovered().y < 0 || 
-				model.GetHovered().y > model.GetBoardHeight() - 1) {
-				model.SetHovered(0, 0);
-			}
-		}
+		
 		
 
 		//Only only check for the click inputs if the mouse is actually within the board
@@ -159,12 +149,30 @@ namespace Mine {
 			model.ResetGame();
 		}
 
-		if (wantKeyboardOverride == true) {
-			return;
-		}
+		
 
 		//early return if you aren't playing. 
 		if (model.GetPlayState() != MineModel::Playing) {
+			return;
+		}
+
+		if ((GetMouseDelta().x == 0 && GetMouseDelta().y == 0) == false) {
+			wantKeyboardOverride = false;
+		}
+		else {
+			if (model.GetHovered().x < 0 ||
+				model.GetHovered().x > model.GetBoardWidth() - 1 ||
+				model.GetHovered().y < 0 ||
+				model.GetHovered().y > model.GetBoardHeight() - 1) {
+				model.SetHovered(0, 0);
+			}
+		}
+
+		KeyBoardInput();
+
+
+
+		if (wantKeyboardOverride == true) {
 			return;
 		}
 
