@@ -58,6 +58,7 @@ namespace Mine {
 			}
 			else {
 				model.OpenTile(keyBoardTileX, keyBoardTileY);
+				model.IncrementLeftClicks();
 			}
 		}else if (IsKeyReleased(KEY_ENTER)) {
 			model.TryChord(keyBoardTileX, keyBoardTileY);
