@@ -3,6 +3,8 @@
 #include "TileClass.hpp"
 #include <map>
 #include <raylib.h>
+#include "SoundAsset.hpp"
+#include <array>
 
 namespace Mine {
 
@@ -72,6 +74,12 @@ namespace Mine {
 		void CheckWin();
 
 		std::vector<std::vector<Tile>> GenerateBoard();
+
+		std::array<SoundAsset, 3> GameSounds{
+			SoundAsset{ "Win.mp3" },
+			SoundAsset{ "Lose.mp3" },
+			SoundAsset{ "Explosion.wav" },
+		};
 
 	public:
 		MineModel(difficulty setDifficulty);

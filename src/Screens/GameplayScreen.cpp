@@ -21,6 +21,9 @@ namespace Mine {
         if (!IsSoundPlaying(Music)) {
             PlaySound(Music);
         }
+        if (GetContext().game.modelReference.GetPlayState() == MineModel::Lost) {
+            StopSound(Music);
+        }
         auto& game = GetContext().game;
         game.StartGame();
 

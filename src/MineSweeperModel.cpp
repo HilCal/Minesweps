@@ -130,6 +130,8 @@ namespace Mine {
 
 		void MineModel::BombOpened(){
 			playState = Lost;
+			PlaySound(GameSounds[1]);
+			PlaySound(GameSounds[2]);
 			for (int x{ 0 }; x < boardWidth;x++) {
 				for (int y{ 0 }; y < boardHeight;y++) {
 
@@ -208,12 +210,13 @@ namespace Mine {
 			if (tilesRevealed >= (boardWidth * boardHeight) - totalMines) {
 				for (int i{ 0 }; i < boardWidth;i++) {
 					for (int j{ 0 }; j < boardHeight;j++) {
-						if (TileBoard[i][j].GetIsMine() == true) {
+						if (TileBoard[i][j].GetIsMine() == true) 
+						{
 							TileBoard[i][j].SetState(Tile::Flagged);
 						}
 					}
 				}
-
+				PlaySound(GameSounds[0]);
 				playState = Won;
 			}
 
