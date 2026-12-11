@@ -9,6 +9,7 @@
 #include "BoardView.hpp"    
 #include "Input.hpp"
 #include <iostream>
+#include "Particle.hpp"
 
 #if defined(PLATFORM_WEB)
 #include <emscripten/emscripten.h>

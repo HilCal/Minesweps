@@ -2,6 +2,8 @@
 #include "MineSweeperModel.hpp"
 #include "TextureAsset.hpp"
 #include <array>
+#include <vector>
+#include "Particle.hpp"
 namespace Mine {
 	class BoardView {
 		MineModel& model;
@@ -21,14 +23,30 @@ namespace Mine {
             TextureAsset{ "PartialFlaggedTile.png" },
             TextureAsset{ "FlaggedTile.png" },
         };
+
+        std::array<Color, 5> confettiColours{
+            RED,
+            BLUE,
+            GREEN,
+            YELLOW,
+            ORANGE
+        };
         
         bool wantDrawDebug{false};
-        void DrawDebug(float,float );
+        void DrawDebug(float,float);
+
+        std::vector<Particle> particles;
+
+        void UpdateParticles();
+        void DrawParticles();
+
+        void spawnExplosionParticles(Vector2);
+        void spawnConfettiParticles(Vector2);
 
 	public:
 		BoardView(MineModel&);
 
-		void DrawBoard(float,float);
+		void DrawBoard(float,float,bool);
 
 	};
 }

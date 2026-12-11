@@ -5,10 +5,66 @@
 #include <string>
 #include "Assets.hpp"
 #include "GameContext.hpp"
+#include <vector>
+#include "Particle.hpp"
+#include <random>
+
 namespace Mine {
 	BoardView::BoardView(MineModel& gameModel)
 		: model{ gameModel } {
 	};
+
+	void BoardView::spawnExplosionParticles(Vector2 spawnPoint) {
+		std::random_device rd;
+		std::mt19937 gen(rd());
+		std::uniform_int_distribution<int> distrib(10, 20);
+
+		int spawnAmount{};
+	}
+	void BoardView::spawnConfettiParticles(Vector2 spawnPoint) {
+		std::random_device rd;
+		std::mt19937 gen(rd());
+		std::uniform_int_distribution<int> distrib(25,50);
+
+		int spawnAmount{ distrib(gen)};
+		
+		
+		for (int i{ 0 };i < spawnAmount;i++) {
+			std::uniform_real_distribution<float> distribSpeedY(-20.0f,-10.0f);
+			std::uniform_real_distribution<float> distribSpeedX(-3.0f, 3.0f);
+
+			Vector2 startVelocity(distribSpeedX(gen), distribSpeedY(gen));
+
+			Color randColour = confettiColours[GetRandomValue(0,4)];
+			Particle newParticle(spawnPoint, startVelocity, Vector2(0, 0.25f), (float)GetRandomValue(10, 20),255, 0.99f, randColour);
+			particles.push_back(newParticle);
+		}
+
+	}
+
+		void BoardView::UpdateParticles() {
+		if (particles.size() == 0) {
+			return;
+		}
+
+		for (int i{ 0 };i < particles.size();i++) {
+			particles[i].UpdateParticle();
+			if (particles[i].GetParticleState() == false) {
+				particles.erase(particles.begin() + i);
+			}
+		}
+
+	}
+
+	void BoardView::DrawParticles() {
+		if (particles.size() == 0) {
+			return;
+		}
+
+		for (int i{ 0 };i < particles.size();i++) {
+			particles[i].DrawParticle();
+		}
+	}
 
 	//Draws The entire board overtop the main board with each tiles contents displayed
 	void BoardView::DrawDebug(float xOffset, float yOffset) {
@@ -56,11 +112,22 @@ namespace Mine {
 		
 	}
 
-	void BoardView::DrawBoard(float xOffset, float yOffset) {
+	void BoardView::DrawBoard(float xOffset, float yOffset, bool wonThisFrame) {
+
 		float tileSize = Window::GetCellSize(model.GetBoardHeight());
 		float sideMargin = Window::GetSideMargin(model.GetBoardHeight(), model.GetBoardWidth());
 		
 		float offset = tileSize / 2;
+
+		if (wonThisFrame == true) {
+			
+			for (int i{ 0 };i < 4;i++) {
+				spawnConfettiParticles(Vector2(GetRandomValue(0,Window::Width), Window::Height));
+			}
+			
+
+		}
+
 		for (int i{ 0 }; i < model.GetBoardWidth();i++) {
 			for (int j{ 0 }; j < model.GetBoardHeight();j++) {
 
@@ -130,6 +197,9 @@ namespace Mine {
 			}
 		}
 		DrawDebug(xOffset, yOffset);//Draws the debug board ontop of the game board
+
+		UpdateParticles();
+		DrawParticles();
 	}
 
 }

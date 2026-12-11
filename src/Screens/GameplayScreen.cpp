@@ -31,14 +31,20 @@ namespace Mine {
         auto& game = GetContext().game;
         game.StartGame();
 
-        if((game.modelReference.GetPlayState() == MineModel::Lost || game.modelReference.GetPlayState() == MineModel::Won)&& lastState != game.modelReference.GetPlayState()){
+        hasWonThisFrame = false;
+        hasLostThisFrame = false;
 
+        //Check to see if the player won or lost this frame
+        // Only runs the frame they
+        if((game.modelReference.GetPlayState() == MineModel::Lost || game.modelReference.GetPlayState() == MineModel::Won)&& lastState != game.modelReference.GetPlayState()){
             if (game.modelReference.GetPlayState() == MineModel::Lost) {
                 PlaySound(GameSounds[1]);
                 PlaySound(GameSounds[2]);
+                hasLostThisFrame = true;
             }
             else if (game.modelReference.GetPlayState() == MineModel::Won) {
                 PlaySound(GameSounds[0]);
+                hasWonThisFrame = true;
             }
 
             std::random_device rd;
@@ -63,9 +69,9 @@ namespace Mine {
         }
 
         if (screenShakeTime > 0) {
-            screenShakeTime *= 0.9;
+            screenShakeTime *= 0.9f;
         }
-        else if (screenShakeTime <= 0.01) {
+        else if (screenShakeTime <= 0.01f) {
             screenShakeTime = 0;
         }
         
@@ -85,7 +91,7 @@ namespace Mine {
         DrawRectangle(0, 0, Window::Width, Window::Height, BLUE);
         DrawRectangle(0, 0, Window::Width, Window::TopMargin, DARKGRAY);
 
-        game.viewReference.DrawBoard(Window::ScreenShakeAmount * screenShakeTime * xShakeDirection, Window::ScreenShakeAmount * screenShakeTime * yShakeDirection);
+        game.viewReference.DrawBoard(Window::ScreenShakeAmount * screenShakeTime * xShakeDirection, Window::ScreenShakeAmount * screenShakeTime * yShakeDirection,hasWonThisFrame);
         game.uiViewReference.DrawUI();
     }
 

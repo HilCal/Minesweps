@@ -22,7 +22,8 @@ namespace Mine {
             SoundAsset{ "Lose.mp3" },
         };
 
-        
+        bool hasWonThisFrame{ false };
+        bool hasLostThisFrame{ false };
 
         float screenShakeTime{ 0 };
         int xShakeDirection{ 1 };
