@@ -180,7 +180,6 @@ namespace Mine {
 						}
 					}
 				}
-				PlaySound(GameSounds[0]);
 				playState = Won;
 			}
 
@@ -189,8 +188,6 @@ namespace Mine {
 		void MineModel::BombOpened() {
 			// Iterates through the board, Opens every tile and set every wrong flag to be highlighted when they are drawn.
 			playState = Lost;
-			PlaySound(GameSounds[1]);
-			PlaySound(GameSounds[2]);
 			for (int x{ 0 }; x < boardWidth;x++) {
 				for (int y{ 0 }; y < boardHeight;y++) {
 

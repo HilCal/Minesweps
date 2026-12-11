@@ -25,22 +25,5 @@
 // Then use it from any screen:
 //   DrawTexture(GetContext().assets.background, 0, 0, WHITE);
 struct Assets {
-    // Zombie animation frames: 0 is idle, 1 to 3 are the running animation.
-    std::array<TextureAsset, 4> zombieFrames{
-        TextureAsset{ "zombie_0.png" },
-        TextureAsset{ "zombie_1.png" },
-        TextureAsset{ "zombie_2.png" },
-        TextureAsset{ "zombie_3.png" },
-    };
-
-
-    // Sounds work like this too. For example, if there were a score.wav in
-    // resources/, you could uncomment this line:
-    // SoundAsset scoreSound{ "score.wav" };
-    //
-    // And then you could call PlaySound(GetContext().assets.scoreSound) from
-    // any screen.
-    //
-    // The footstep sounds aren't here because only GameplayScreen plays them.
-    // They are members of that screen instead.
+	
 };

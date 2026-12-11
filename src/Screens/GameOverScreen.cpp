@@ -20,7 +20,6 @@ namespace Mine {
 
     void GameOverScreen::Draw() const {
         const auto& game = GetContext().game;
-        const auto& idleZombie = GetContext().assets.zombieFrames[0];
 
         DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), MAROON);
 
@@ -30,10 +29,6 @@ namespace Mine {
             100,
             80,
             YELLOW);
-
-        DrawTexture(idleZombie,
-            GetScreenWidth() / 2 - gameOverWidth / 2 - idleZombie.Width() - 20,
-            40, WHITE);
 
         const char* scoreText{ TextFormat("Final Score: %d") };
         int scoreWidth{ MeasureText(scoreText, 40) };

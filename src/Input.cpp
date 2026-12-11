@@ -84,7 +84,7 @@ namespace Mine {
 
 			model.IncrementRightClicks();
 			
-		}else if (IsKeyReleased(KEY_D)) {//On pressing , Question/emove Question on the selected Tile
+		}else if (IsKeyReleased(KEY_G)) {//On pressing G, Question/emove Question on the selected Tile
 			switch (model.GetTile(keyBoardTileX, keyBoardTileY).GetState()) {
 			case Tile::Hidden:
 				model.SetTileState(keyBoardTileX, keyBoardTileY, Tile::Question);

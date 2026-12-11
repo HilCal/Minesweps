@@ -17,8 +17,8 @@ namespace Mine {
         SoundAsset Music{"Music.wav"};
         
         std::array<SoundAsset, 3> GameSounds{
-            SoundAsset{ "Explosion.wav" },
             SoundAsset{ "Win.mp3" },
+            SoundAsset{ "Explosion.wav" },
             SoundAsset{ "Lose.mp3" },
         };
 

@@ -60,13 +60,7 @@ namespace Mine {
 			{ Extreme,{30,30,225 } }
 
 		};
-
-		//Sounds for when the player has either lost or won
-		std::array<SoundAsset, 3> GameSounds{
-			SoundAsset{ "Win.mp3" },
-			SoundAsset{ "Lose.mp3" },
-			SoundAsset{ "Explosion.wav" },
-		};
+		
 
 		// The position of the board where the player is currently selecting 
 		// (either hovered over with the mouse or currently selected witht they keyboard)

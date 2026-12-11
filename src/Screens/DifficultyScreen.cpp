@@ -18,7 +18,7 @@ namespace Mine {
             // option to the last without ever going below zero.
             selectedOption = (selectedOption + options.size() - 1) % options.size();
         }
-        if (IsKeyPressed(KEY_DOWN) || IsKeyPressed(KEY_A)) {
+        if (IsKeyPressed(KEY_DOWN) || IsKeyPressed(KEY_S)) {
             selectedOption = (selectedOption + 1) % options.size();
         }
 

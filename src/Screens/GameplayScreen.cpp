@@ -33,6 +33,14 @@ namespace Mine {
 
         if((game.modelReference.GetPlayState() == MineModel::Lost || game.modelReference.GetPlayState() == MineModel::Won)&& lastState != game.modelReference.GetPlayState()){
 
+            if (game.modelReference.GetPlayState() == MineModel::Lost) {
+                PlaySound(GameSounds[1]);
+                PlaySound(GameSounds[2]);
+            }
+            else if (game.modelReference.GetPlayState() == MineModel::Won) {
+                PlaySound(GameSounds[0]);
+            }
+
             std::random_device rd;
             std::mt19937 gen(rd());
             std::uniform_int_distribution<int> distribX(0, 1);
