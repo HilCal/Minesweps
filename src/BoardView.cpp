@@ -15,13 +15,31 @@ namespace Mine {
 	};
 
 	void BoardView::spawnExplosionParticles(Vector2 spawnPoint) {
-		std::random_device rd;
-		std::mt19937 gen(rd());
-		std::uniform_int_distribution<int> distrib(10, 20);
+		// Creates multiple layers of particles of different colours to imitate an explosion
+		for (int i{ 0 };i <= 4;i++) {
+			std::random_device rd;
+			std::mt19937 gen(rd());
 
-		int spawnAmount{};
+			for (int j{ 0 };j < 20;j++) {
+				std::uniform_real_distribution<float> distribSpeedY(-5.0f + i/2, 5.0f - i/2);
+				std::uniform_real_distribution<float> distribSpeedX(-5.0f + i/2, 5.0f - i/2);
+
+				float randomX = distribSpeedY(gen);
+				float randomY = distribSpeedY(gen);
+				Vector2 startVelocity(randomX, randomY);
+
+				Color setColour = explosionColours[i];
+				Particle newParticle(spawnPoint, startVelocity, Vector2((randomX/100.0f) * -1.0f, (randomY / 100.0f) * -1.0f), 30 - (5 * i), 255, 0.9f, setColour);
+				newParticle.SetAlphaDecay();
+				particles.push_back(newParticle);
+			}
+		}
+
+		
+
 	}
 	void BoardView::spawnConfettiParticles(Vector2 spawnPoint) {
+		// Creates a particles of random colours and random velocities to imitate faliing confetti
 		std::random_device rd;
 		std::mt19937 gen(rd());
 		std::uniform_int_distribution<int> distrib(25,50);
@@ -37,6 +55,7 @@ namespace Mine {
 
 			Color randColour = confettiColours[GetRandomValue(0,4)];
 			Particle newParticle(spawnPoint, startVelocity, Vector2(0, 0.25f), (float)GetRandomValue(10, 20),255, 0.99f, randColour);
+			newParticle.SetSizeDecay();
 			particles.push_back(newParticle);
 		}
 
@@ -112,20 +131,18 @@ namespace Mine {
 		
 	}
 
-	void BoardView::DrawBoard(float xOffset, float yOffset, bool wonThisFrame) {
+	void BoardView::DrawBoard(float xOffset, float yOffset, bool wonThisFrame, bool lostThisFrame) {
 
 		float tileSize = Window::GetCellSize(model.GetBoardHeight());
 		float sideMargin = Window::GetSideMargin(model.GetBoardHeight(), model.GetBoardWidth());
 		
 		float offset = tileSize / 2;
 
+		// if the player has won this frame then create the confetti particles randomly across the bottom of the screen
 		if (wonThisFrame == true) {
-			
 			for (int i{ 0 };i < 4;i++) {
 				spawnConfettiParticles(Vector2(GetRandomValue(0,Window::Width), Window::Height));
 			}
-			
-
 		}
 
 		for (int i{ 0 }; i < model.GetBoardWidth();i++) {
@@ -133,6 +150,11 @@ namespace Mine {
 
 				float xPos{ sideMargin + tileSize * i + offset + xOffset};
 				float yPos{ Window::TopMargin + tileSize * j + offset + yOffset};
+
+				// if the player has lost this frame then create an explosion on the bomb they clicked
+				if (model.GetTile(i, j).GetHasOpenedBomb() && lostThisFrame) {
+					spawnExplosionParticles(Vector2(xPos, yPos));
+				}
 
 				Color tileColour{ WHITE }; 
 				// The coloured tint of the tile changes depending on certain conditions

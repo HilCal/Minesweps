@@ -29,7 +29,15 @@ namespace Mine {
             BLUE,
             GREEN,
             YELLOW,
-            ORANGE
+            ORANGE,
+        };
+
+        std::array<Color, 5> explosionColours{
+            BLACK,
+            ORANGE,
+            RED,
+            YELLOW,
+            LIGHTGRAY,
         };
         
         bool wantDrawDebug{false};
@@ -46,7 +54,7 @@ namespace Mine {
 	public:
 		BoardView(MineModel&);
 
-		void DrawBoard(float,float,bool);
+        void DrawBoard(float, float, bool, bool);
 
 	};
 }

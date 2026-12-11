@@ -91,7 +91,7 @@ namespace Mine {
         DrawRectangle(0, 0, Window::Width, Window::Height, BLUE);
         DrawRectangle(0, 0, Window::Width, Window::TopMargin, DARKGRAY);
 
-        game.viewReference.DrawBoard(Window::ScreenShakeAmount * screenShakeTime * xShakeDirection, Window::ScreenShakeAmount * screenShakeTime * yShakeDirection,hasWonThisFrame);
+        game.viewReference.DrawBoard(Window::ScreenShakeAmount * screenShakeTime * xShakeDirection, Window::ScreenShakeAmount * screenShakeTime * yShakeDirection,hasWonThisFrame,hasLostThisFrame);
         game.uiViewReference.DrawUI();
     }
 

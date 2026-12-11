@@ -114,6 +114,7 @@ namespace Mine {
 				// Checks if the newly opened tile is a mine, if so lose the game.
 				if (TileBoard[xIndex][yIndex].GetIsMine()) {
 					TileBoard[xIndex][yIndex].SetHightlighted();
+					TileBoard[xIndex][yIndex].SetHasOpenedBomb();
 					BombOpened();
 					return;
 				}
