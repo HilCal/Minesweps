@@ -9,7 +9,8 @@
 #include "MineSweeperModel.hpp"
 #include "BoardView.hpp"
 #include "TopBarView.hpp"
-
+#include <iostream>
+#include <random>
 
 namespace Mine {
     GameplayScreen::GameplayScreen(GameContext& context): 
@@ -24,8 +25,44 @@ namespace Mine {
         if (GetContext().game.modelReference.GetPlayState() == MineModel::Lost) {
             StopSound(Music);
         }
+
+        
+
         auto& game = GetContext().game;
         game.StartGame();
+
+        if((game.modelReference.GetPlayState() == MineModel::Lost || game.modelReference.GetPlayState() == MineModel::Won)&& lastState != game.modelReference.GetPlayState()){
+
+            std::random_device rd;
+            std::mt19937 gen(rd());
+            std::uniform_int_distribution<int> distribX(0, 1);
+            std::uniform_int_distribution<int> distribY(0, 1);
+
+            if (distribX(gen) == 0) {
+                xShakeDirection = -1;
+            }
+            else {
+                xShakeDirection = 1;
+            }
+
+            if (distribY(gen) == 0) {
+                yShakeDirection = -1;
+            }
+            else {
+                yShakeDirection = 1;
+            }
+            screenShakeTime = 5;
+        }
+
+        if (screenShakeTime > 0) {
+            screenShakeTime *= 0.9;
+        }
+        else if (screenShakeTime <= 0.01) {
+            screenShakeTime = 0;
+        }
+        
+
+        lastState = game.modelReference.GetPlayState();
 
         if (IsKeyPressed(KEY_P) || IsKeyPressed(KEY_ESCAPE)) {
             RequestScreenChange<PauseOverlay>();
@@ -40,7 +77,7 @@ namespace Mine {
         DrawRectangle(0, 0, Window::Width, Window::Height, BLUE);
         DrawRectangle(0, 0, Window::Width, Window::TopMargin, DARKGRAY);
 
-        game.viewReference.DrawBoard();
+        game.viewReference.DrawBoard(Window::ScreenShakeAmount * screenShakeTime * xShakeDirection, Window::ScreenShakeAmount * screenShakeTime * yShakeDirection);
         game.uiViewReference.DrawUI();
     }
 

@@ -22,9 +22,16 @@ namespace Mine {
             SoundAsset{ "Lose.mp3" },
         };
 
+        
+
+        float screenShakeTime{ 0 };
+        int xShakeDirection{ 1 };
+        int yShakeDirection{ 1 };
 
     public:
         GameplayScreen(GameContext& context);
+
+        MineModel::boardState lastState{ MineModel::boardState::Playing };
 
         void Update() override;
         void Draw() const override;

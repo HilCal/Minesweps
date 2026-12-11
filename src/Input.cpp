@@ -129,19 +129,19 @@ namespace Mine {
 
 		// If the 1-4 keys are pressed, reset the board with a new difficulty corresponding to the number.
 		if (IsKeyReleased(KEY_ONE)) {
-			model.SelectDifficulty(MineModel::Easy);
+			model.SetDifficulty(MineModel::Easy);
 			model.ResetGame();
 		}
 		else if (IsKeyReleased(KEY_TWO)) {
-			model.SelectDifficulty(MineModel::Medium);
+			model.SetDifficulty(MineModel::Medium);
 			model.ResetGame();
 		}
 		else if (IsKeyReleased(KEY_THREE)) {
-			model.SelectDifficulty(MineModel::Hard);
+			model.SetDifficulty(MineModel::Hard);
 			model.ResetGame();
 		}
 		else if (IsKeyReleased(KEY_FOUR)) {
-			model.SelectDifficulty(MineModel::Extreme);
+			model.SetDifficulty(MineModel::Extreme);
 			model.ResetGame();
 		}
 

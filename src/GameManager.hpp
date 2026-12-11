@@ -28,9 +28,6 @@ namespace Mine {
         Input gameInput;
         BoardView view;
         TopView uiView;
-
-        bool accessibleFont;
-        bool accessibleColours;
         
     public:
         GameManager(MineModel::difficulty);
@@ -43,9 +40,6 @@ namespace Mine {
         TopView& uiViewReference;
 
         void RunGame();
-
-        void SetAccesibleFont();
-        void SetAccesibleColours();
 
         // Getters for UI/rendering
         bool HasStarted() const { return gameStarted; }

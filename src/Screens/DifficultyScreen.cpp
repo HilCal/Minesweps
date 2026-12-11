@@ -26,19 +26,19 @@ namespace Mine {
         if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE)) {
             switch (selectedOption) {
                 case 0:  // Easy
-                    GetContext().game.modelReference.SelectDifficulty(MineModel::Easy);
+                    GetContext().game.modelReference.SetDifficulty(MineModel::Easy);
                     RequestScreenChange<GameplayScreen>();
                     break;
                 case 1:  // Medium
-                    GetContext().game.modelReference.SelectDifficulty(MineModel::Medium);
+                    GetContext().game.modelReference.SetDifficulty(MineModel::Medium);
                     RequestScreenChange<GameplayScreen>();
                     break;
                 case 2:  // Hard
-                    GetContext().game.modelReference.SelectDifficulty(MineModel::Hard);
+                    GetContext().game.modelReference.SetDifficulty(MineModel::Hard);
                     RequestScreenChange<GameplayScreen>();
                     break;
                 case 3:  // Extreme
-                    GetContext().game.modelReference.SelectDifficulty(MineModel::Extreme);
+                    GetContext().game.modelReference.SetDifficulty(MineModel::Extreme);
                     RequestScreenChange<GameplayScreen>();
                     break;
                 case 4:

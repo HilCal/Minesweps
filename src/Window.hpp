@@ -10,8 +10,12 @@ namespace Mine {
 		static constexpr float buttonXPos{ 800 };
 		static constexpr float buttonYPos{ 50 };
 
+		static constexpr float ScreenShakeAmount{ 2 };
+
 		static float GetCellSize(int);
 		static float GetSideMargin(int,int);
+
+		
 	};
 
 }

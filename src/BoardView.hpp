@@ -23,12 +23,12 @@ namespace Mine {
         };
         
         bool wantDrawDebug{false};
-        void DrawDebug();
+        void DrawDebug(float,float );
 
 	public:
 		BoardView(MineModel&);
 
-		void DrawBoard();
+		void DrawBoard(float,float);
 
 	};
 }

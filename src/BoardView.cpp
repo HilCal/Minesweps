@@ -11,7 +11,7 @@ namespace Mine {
 	};
 
 	//Draws The entire board overtop the main board with each tiles contents displayed
-	void BoardView::DrawDebug() {
+	void BoardView::DrawDebug(float xOffset, float yOffset) {
 		if (IsKeyDown(KEY_Q)) {
 			float tileSize = Window::GetCellSize(model.GetBoardHeight());
 			float sideMargin = Window::GetSideMargin(model.GetBoardHeight(), model.GetBoardWidth());
@@ -19,8 +19,8 @@ namespace Mine {
 			for (int i{ 0 }; i < model.GetBoardWidth();i++) {
 				for (int j{ 0 }; j < model.GetBoardHeight();j++) {
 
-					float xPos{ sideMargin + tileSize * i + offset };
-					float yPos{ Window::TopMargin + tileSize * j + offset };
+					float xPos{ sideMargin + tileSize * i + offset + xOffset };
+					float yPos{ Window::TopMargin + tileSize * j + offset + yOffset };
 
 					//The index in the array of textures to determine the tile image
 					int imageIndex{ 0 };
@@ -56,17 +56,16 @@ namespace Mine {
 		
 	}
 
-	void BoardView::DrawBoard() {
+	void BoardView::DrawBoard(float xOffset, float yOffset) {
 		float tileSize = Window::GetCellSize(model.GetBoardHeight());
 		float sideMargin = Window::GetSideMargin(model.GetBoardHeight(), model.GetBoardWidth());
 		
-		DrawRectangle(sideMargin, Window::TopMargin,tileSize * model.GetBoardWidth(),tileSize * model.GetBoardWidth() , WHITE);
 		float offset = tileSize / 2;
 		for (int i{ 0 }; i < model.GetBoardWidth();i++) {
 			for (int j{ 0 }; j < model.GetBoardHeight();j++) {
 
-				float xPos{ sideMargin + tileSize * i + offset };
-				float yPos{ Window::TopMargin + tileSize * j + offset };
+				float xPos{ sideMargin + tileSize * i + offset + xOffset};
+				float yPos{ Window::TopMargin + tileSize * j + offset + yOffset};
 
 				Color tileColour{ WHITE }; 
 				// The coloured tint of the tile changes depending on certain conditions
@@ -130,7 +129,7 @@ namespace Mine {
 		
 			}
 		}
-		DrawDebug();//Draws the debug board ontop of the game board
+		DrawDebug(xOffset, yOffset);//Draws the debug board ontop of the game board
 	}
 
 }

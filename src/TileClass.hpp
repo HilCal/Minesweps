@@ -11,11 +11,11 @@ namespace Mine {
 			Open,
 		};
 	private:
-		TileState State;
-		bool isMine;
-		int adjacentMines;
-		bool highlighted;
-		bool disallowed;
+		TileState State; // The
+		bool isMine; 
+		int adjacentMines; 
+		bool highlighted; // Determines if the tile is to be highlighted red when drawn (used for incorrect flag placement)
+		bool disallowed; // Determines if the tile is allowed to be set into a mine.
 	public:
 		Tile() {
 			State = Hidden;
